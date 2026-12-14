@@ -12,5 +12,18 @@
     "notes": "Added via NeonForge-Lab Release Builder.",
     "checksum": "GitHub Release Asset",
     "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/temp01/free-json-datasets-master.zip"
-    }
+    },
+  {
+  "id": "nf-1797266962966",
+  "name": "Neonforge-template-pack",
+  "version": "None",
+  "category": "tools",
+  "format": "zip",
+  "size": "5KB",
+  "date": "2026-12-14",
+  "description": "AetherUI - Modern Bootstrap 5 Landing Page Template\n===================================================\nFiles included:\n- index.html\n- css/style.css\n- js/main.js\n\nHow to use:\n1. Extract this ZIP archive.\n2. Open index.html in any browser to preview.\n3. Edit colors in css/style.css under :root.",
+  "notes": "Any",
+  "checksum": "None",
+  "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/temp01/neonforge-template-pack.zip"
+}
 ]
