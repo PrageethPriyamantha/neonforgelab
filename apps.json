@@ -1,19 +1,5 @@
 [
   {
-    "id": "app-1",
-    "name": "NeonDroid Utility",
-    "version": "1.0.0",
-    "category": "android",
-    "format": "apk",
-    "size": "18 MB",
-    "date": "2026-12-14",
-    "downloads": 10,
-    "description": "Android phone utilities and tools.",
-    "notes": "Android 9.0+ supported.",
-    "checksum": "GitHub Release Verified",
-    "downloadUrl": "https://github.com/PrageethPriyamantha/NeonForge-Lab/releases/download/V1.9.9/CortexPremierePro_v0.9.11_CustomIcon_UpdateOnly.zip"
-  },
-  {
     "id": "nf-1797263436085",
     "name": "Free Json Data",
     "version": "None",
