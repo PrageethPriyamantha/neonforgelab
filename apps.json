@@ -14,17 +14,17 @@
     "downloadUrl": "https://github.com/PrageethPriyamantha/NeonForge-Lab/releases/download/V1.9.9/CortexPremierePro_v0.9.11_CustomIcon_UpdateOnly.zip"
   },
   {
-    "id": "template-1",
-    "name": "CyberDash HTML Template",
-    "version": "1.0.0",
-    "category": "template",
+    "id": "nf-1797263436085",
+    "name": "Free Json Data",
+    "version": "None",
+    "category": "tools",
     "format": "zip",
-    "size": "12 MB",
+    "size": "1.5MB",
     "date": "2026-12-14",
-    "downloads": 5,
-    "description": "Modern responsive HTML/Bootstrap template.",
-    "notes": "Extract zip and open index.html.",
-    "checksum": "GitHub Release Verified",
-    "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/v1.0/template.zip"
-  }
+    "downloads": 1,
+    "description": "data set of 500k json\navalible for zip file\nNo Virus",
+    "notes": "Added via NeonForge-Lab Release Builder.",
+    "checksum": "GitHub Release Asset",
+    "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/temp01/free-json-datasets-master.zip"
+    }
 ]
