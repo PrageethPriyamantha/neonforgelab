@@ -1,16 +1,30 @@
 [
   {
-    "name": "My Awesome Tool",
+    "id": "app-1",
+    "name": "NeonDroid Utility",
     "version": "1.0.0",
-    "type": "Windows (.exe)",
-    "size": "45 MB",
-    "downloadUrl": "මhttps://github.com/PrageethPriyamantha/NeonForge-Lab/releases/download/V1.9.9/CortexPremierePro_v0.9.11_CustomIcon_UpdateOnly.zip"
+    "category": "android",
+    "format": "apk",
+    "size": "18 MB",
+    "date": "2026-12-14",
+    "downloads": 10,
+    "description": "Android phone utilities and tools.",
+    "notes": "Android 9.0+ supported.",
+    "checksum": "GitHub Release Verified",
+    "downloadUrl": "https://github.com/PrageethPriyamantha/NeonForge-Lab/releases/download/V1.9.9/CortexPremierePro_v0.9.11_CustomIcon_UpdateOnly.zip"
   },
   {
-    "name": "Android App",
-    "version": "2.1",
-    "type": "Android (.apk)",
-    "size": "18 MB",
-    "downloadUrl": "https://github.com/PrageethPriyamantha/NeonForge-Lab/releases/download/V1.9.9/CortexPremierePro_v0.9.11_CustomIcon_UpdateOnly.zip"
+    "id": "template-1",
+    "name": "CyberDash HTML Template",
+    "version": "1.0.0",
+    "category": "template",
+    "format": "zip",
+    "size": "12 MB",
+    "date": "2026-12-14",
+    "downloads": 5,
+    "description": "Modern responsive HTML/Bootstrap template.",
+    "notes": "Extract zip and open index.html.",
+    "checksum": "GitHub Release Verified",
+    "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/v1.0/template.zip"
   }
 ]
