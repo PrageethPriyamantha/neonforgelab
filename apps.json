@@ -1,0 +1,16 @@
+[
+  {
+    "name": "My Awesome Tool",
+    "version": "1.0.0",
+    "type": "Windows (.exe)",
+    "size": "45 MB",
+    "downloadUrl": "මhttps://github.com/PrageethPriyamantha/NeonForge-Lab/releases/download/V1.9.9/CortexPremierePro_v0.9.11_CustomIcon_UpdateOnly.zip"
+  },
+  {
+    "name": "Android App",
+    "version": "2.1",
+    "type": "Android (.apk)",
+    "size": "18 MB",
+    "downloadUrl": "https://github.com/PrageethPriyamantha/NeonForge-Lab/releases/download/V1.9.9/CortexPremierePro_v0.9.11_CustomIcon_UpdateOnly.zip"
+  }
+]

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <title>My Tools & Apps</title>
+</head>
+<body>
+  <h1>මගේ Apps & Tools</h1>
+  <div id="app-list"></div>
+
+  <script>
+    fetch('apps.json')
+      .then(res => res.json())
+      .then(apps => {
+        const container = document.getElementById('app-list');
+        apps.forEach(app => {
+          container.innerHTML += `
+            <div style="border:1px solid #ccc; padding:15px; margin:10px 0;">
+              <h3>${app.name} (v${app.version})</h3>
+              <p>Type: ${app.type} | Size: ${app.size}</p>
+              <a href="${app.downloadUrl}" download>Download කරන්න</a>
+            </div>
+          `;
+        });
+      });
+  </script>
+</body>
+</html>
