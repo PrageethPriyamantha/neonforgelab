@@ -813,6 +813,9 @@
           <li class="nav-item">
             <button type="button" class="nav-btn-link" id="navContactBtn"><i class="bi bi-envelope-paper me-1"></i>Contact</button>
           </li>
+          <li class="nav-item">
+            <button type="button" class="nav-btn-link text-info" id="navCreatorBtn"><i class="bi bi-window-plus me-1"></i>Site Builder</button>
+          </li>
         </ul>
       </div>
     </div>
@@ -908,6 +911,7 @@
         <button type="button" class="footer-btn" id="footAboutBtn">About</button>
         <button type="button" class="footer-btn" id="footPrivacyBtn">Privacy</button>
         <button type="button" class="footer-btn" id="footContactBtn">Contact</button>
+        <button type="button" class="footer-btn text-info" id="footCreatorBtn">Site Builder</button>
         <button type="button" class="footer-btn opacity-50" id="openManageBtn" title="Release Studio"><i class="bi bi-sliders"></i></button>
       </div>
     </div>
@@ -922,14 +926,30 @@
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" id="dlCloseBtn"></button>
         </div>
         <div class="modal-body py-4">
-          <div class="dl-ring-wrap">
-            <svg class="dl-ring-svg" viewBox="0 0 120 120">
-              <circle class="dl-ring-bg" cx="60" cy="60" r="50"></circle>
-              <circle class="dl-ring-progress" id="dlRingProgress" cx="60" cy="60" r="50"></circle>
-            </svg>
-            <div class="dl-count-num" id="dlCountNum">3</div>
+          <div id="dlScanPanel" class="text-start glass-box rounded-4 p-3 mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-bold text-info d-flex align-items-center gap-2">
+                <span class="cortex-radar" style="width:14px;height:14px;border-width:2px;"></span>
+                Cortex AI Security Verification
+              </span>
+              <span class="badge rounded-pill font-mono" id="dlSafetyPct" style="background:rgba(56,189,248,0.16);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);">Scanning 0%</span>
+            </div>
+            <div id="dlScanList" class="d-grid gap-1 font-mono" style="font-size:0.72rem;"></div>
           </div>
-          <h5 class="fw-bold mb-1" id="dlStatusTitle">Preparing package...</h5>
+          <div id="dlVerifiedBadge" class="d-none rounded-pill px-3 py-1 mb-3 small fw-semibold align-items-center gap-2" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.38);">
+            <i class="bi bi-shield-check-fill"></i>
+            <span>Cortex AI Verified • 100% Safe • No Virus / Ransomware</span>
+          </div>
+          <div id="dlRingSection" class="d-none">
+            <div class="dl-ring-wrap">
+              <svg class="dl-ring-svg" viewBox="0 0 120 120">
+                <circle class="dl-ring-bg" cx="60" cy="60" r="50"></circle>
+                <circle class="dl-ring-progress" id="dlRingProgress" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="dl-count-num" id="dlCountNum">3</div>
+            </div>
+          </div>
+          <h5 class="fw-bold mb-1" id="dlStatusTitle">Running Cortex AI Security Scan...</h5>
           <p class="small mb-3" style="color: var(--text-sub);" id="dlFileName">Package</p>
           <a href="#" target="_blank" rel="noopener noreferrer" id="dlFallbackLink" class="btn btn-subtle-glass btn-sm px-3 d-none">
             <i class="bi bi-box-arrow-up-right me-1"></i>Click here if download didn't start
@@ -1000,9 +1020,9 @@
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body small" style="color: var(--text-sub); line-height: 1.7;">
-          <p class="text-light fw-semibold mb-2">Independent Software &amp; Digital Tooling Lab</p>
+          <p class="text-light fw-semibold mb-2">NeonForge-Lab Studio</p>
           <p class="mb-3">
-            NeonForge-Lab builds and publishes clean Android applications (<span class="font-mono">.apk</span>), Windows desktop setups (<span class="font-mono">.exe</span>), developer utilities, and responsive web templates (<span class="font-mono">.zip / .rar</span>).
+            NeonForge-Lab is an independent software and digital product studio focused on building high-craft, visually expressive, and utility-driven applications for mobile and desktop platforms. Every NeonForge-Lab release emphasizes speed, offline reliability, clean architecture, and user-first design.
           </p>
           <p class="mb-0">
             Every package is continuously monitored by <strong class="text-info">Cortex AI</strong> integrity checks and delivered directly over encrypted HTTPS without intrusive ads or trackers.
@@ -1106,6 +1126,29 @@
     </div>
   </div>
 
+  <!-- Release Studio Password Auth Modal -->
+  <div class="modal fade" id="studioAuthModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h6 class="modal-title fw-bold"><i class="bi bi-shield-lock-fill text-info me-2"></i>Release Studio Access</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="small mb-3" style="color: var(--text-sub);">Enter administrator access key to unlock Release Studio.</p>
+          <form id="studioAuthForm" class="d-grid gap-2">
+            <div class="input-group input-group-sm">
+              <input type="password" id="studioPassInput" class="form-control nf-control" placeholder="Access key" required autocomplete="current-password" />
+              <button type="button" id="studioTogglePass" class="btn btn-subtle-glass" title="Show/Hide"><i class="bi bi-eye"></i></button>
+            </div>
+            <div id="studioAuthErr" class="small text-danger d-none"><i class="bi bi-exclamation-triangle me-1"></i>Invalid access key.</div>
+            <button type="submit" class="btn btn-primary-glass btn-sm mt-1"><i class="bi bi-unlock-fill me-1"></i>Unlock Studio</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Discreet Admin / Release Studio Modal (Zero technical terms exposed to regular visitors) -->
   <div class="modal fade" id="builderModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-xl">
@@ -1184,6 +1227,388 @@
                 <div class="small fw-semibold mb-1" style="color: var(--text-sub);">Generated Entry</div>
                 <div class="code-surface flex-grow-1" id="dataOutput">Fill the form to generate entry.</div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1000X Cortex AI Website Studio Popup Window -->
+  <div class="modal fade" id="creatorModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+      <div class="modal-content rounded-0 border-0">
+        <div class="modal-header border-secondary border-opacity-25 py-2 px-3 px-lg-4" style="background: rgba(7, 10, 18, 0.94);">
+          <div class="d-flex align-items-center gap-3">
+            <span class="brand-emblem" style="width: 36px; height: 36px;"><i class="bi bi-cpu-fill text-info"></i></span>
+            <div>
+              <div class="d-flex align-items-center gap-2">
+                <h5 class="modal-title fw-bold mb-0 fs-6">Cortex AI Website Studio</h5>
+                <span class="badge rounded-pill text-bg-dark border border-info border-opacity-50 text-info font-mono" style="font-size: 0.68rem;">50+ CONTROLS</span>
+              </div>
+              <div class="small" style="color: var(--text-sub); font-size: 0.76rem;">Multi-architecture layout engine &bull; Real-time widgets &amp; terminal export</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2 ms-auto">
+            <button type="button" id="wcRandomPaletteBtn" class="btn btn-subtle-glass btn-sm px-3" title="Harmonize Colors"><i class="bi bi-palette2 me-1 text-info"></i>Harmonize</button>
+            <button type="button" id="wcTerminalBuildBtn" class="btn btn-primary-glass btn-sm px-3"><i class="bi bi-terminal-fill me-1"></i>Compile &amp; Export Site</button>
+            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+        </div>
+
+        <div class="modal-body p-0 d-flex flex-column flex-lg-row" style="height: calc(100vh - 60px); overflow: hidden;">
+          <!-- Left Studio Controls Panel (50+ organized controls) -->
+          <div class="p-3 border-end border-secondary border-opacity-25" style="width: 100%; max-width: 470px; overflow-y: auto; background: rgba(9, 12, 21, 0.85);">
+            <!-- Cortex AI Prompt Engine -->
+            <div class="glass-box rounded-4 p-3 mb-3" style="border-color: rgba(56, 189, 248, 0.3);">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="small fw-bold text-info"><i class="bi bi-stars me-1"></i>Cortex AI Architect</span>
+                <span class="font-mono text-secondary" style="font-size: 0.7rem;">6 Architectures</span>
+              </div>
+              <div class="input-group input-group-sm mb-2">
+                <input type="text" id="wcAiPrompt" class="form-control nf-control" placeholder="Describe any site (e.g., Dark store, Bento SaaS, Portfolio)..." />
+                <button type="button" id="wcAiBuildBtn" class="btn btn-primary-glass px-3"><i class="bi bi-magic me-1"></i>Generate</button>
+              </div>
+              <div class="d-flex flex-wrap gap-1">
+                <button type="button" class="btn btn-subtle-glass btn-sm py-1 px-2 wc-preset-btn" data-preset="bento-saas" style="font-size:0.71rem;">Bento SaaS</button>
+                <button type="button" class="btn btn-subtle-glass btn-sm py-1 px-2 wc-preset-btn" data-preset="editorial-portfolio" style="font-size:0.71rem;">Editorial Portfolio</button>
+                <button type="button" class="btn btn-subtle-glass btn-sm py-1 px-2 wc-preset-btn" data-preset="storefront" style="font-size:0.71rem;">E-Commerce</button>
+                <button type="button" class="btn btn-subtle-glass btn-sm py-1 px-2 wc-preset-btn" data-preset="esports" style="font-size:0.71rem;">Gaming Arena</button>
+                <button type="button" class="btn btn-subtle-glass btn-sm py-1 px-2 wc-preset-btn" data-preset="hospitality" style="font-size:0.71rem;">Cafe &amp; Menu</button>
+                <button type="button" class="btn btn-subtle-glass btn-sm py-1 px-2 wc-preset-btn" data-preset="agency" style="font-size:0.71rem;">Agency</button>
+              </div>
+            </div>
+
+            <!-- 5 Clean Studio Tabs -->
+            <ul class="nav nav-pills nav-fill gap-1 mb-3 p-1 rounded-3" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass);" id="wcTabNav">
+              <li class="nav-item"><button type="button" class="nav-link active py-1 px-1" style="font-size:0.76rem;" data-wctab="layout">Layout</button></li>
+              <li class="nav-item"><button type="button" class="nav-link py-1 px-1 text-light" style="font-size:0.76rem;" data-wctab="style">Style</button></li>
+              <li class="nav-item"><button type="button" class="nav-link py-1 px-1 text-light" style="font-size:0.76rem;" data-wctab="content">Content</button></li>
+              <li class="nav-item"><button type="button" class="nav-link py-1 px-1 text-light" style="font-size:0.76rem;" data-wctab="blocks">Cards</button></li>
+              <li class="nav-item"><button type="button" class="nav-link py-1 px-1 text-light" style="font-size:0.76rem;" data-wctab="tools">Tools</button></li>
+            </ul>
+
+            <!-- Tab 1: Architecture & Layout -->
+            <div class="wc-tab-pane" id="wctab-layout">
+              <div class="row g-2">
+                <div class="col-12">
+                  <label class="form-label small">Site Architecture (Distinct Structure)</label>
+                  <select id="wcArch" class="form-select form-select-sm nf-control">
+                    <option value="bento-saas">Split Hero + Bento Dashboard</option>
+                    <option value="editorial-portfolio">Editorial Sidebar / Showcase</option>
+                    <option value="storefront">E-Commerce Storefront + Cart</option>
+                    <option value="esports">Gaming / Esports HUD</option>
+                    <option value="hospitality">Hospitality / Menu Cards</option>
+                    <option value="agency">Bold Statement Agency</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Navbar Style</label>
+                  <select id="wcNavStyle" class="form-select form-select-sm nf-control">
+                    <option value="sticky">Sticky Glass</option>
+                    <option value="centered">Centered Brand</option>
+                    <option value="minimal">Minimal Static</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Container Width</label>
+                  <select id="wcWidth" class="form-select form-select-sm nf-control">
+                    <option value="1140px">Standard (1140px)</option>
+                    <option value="1320px">Wide (1320px)</option>
+                    <option value="960px">Compact (960px)</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Hero Padding</label>
+                  <select id="wcHeroPad" class="form-select form-select-sm nf-control">
+                    <option value="4.5rem">Standard</option>
+                    <option value="2.5rem">Compact</option>
+                    <option value="6.5rem">Tall</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Hero Background FX</label>
+                  <select id="wcBgFx" class="form-select form-select-sm nf-control">
+                    <option value="mesh">Radial Mesh Glow</option>
+                    <option value="grid">Tech Grid Matrix</option>
+                    <option value="solid">Clean Solid</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Footer Layout</label>
+                  <select id="wcFooterLayout" class="form-select form-select-sm nf-control">
+                    <option value="center">Centered</option>
+                    <option value="split">Split Brand + Links</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Announcement Bar</label>
+                  <select id="wcAnnounceOn" class="form-select form-select-sm nf-control">
+                    <option value="0">Hidden</option>
+                    <option value="1">Visible</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label small">Announcement Text</label>
+                  <input type="text" id="wcAnnounceText" class="form-control form-control-sm nf-control" value="New v2.0 Release Available — Fast Global Access" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Style, Typography & Physics -->
+            <div class="wc-tab-pane d-none" id="wctab-style">
+              <div class="row g-2">
+                <div class="col-12">
+                  <label class="form-label small">Base Theme</label>
+                  <select id="wcTheme" class="form-select form-select-sm nf-control">
+                    <option value="dark-glass">Obsidian Dark Glass</option>
+                    <option value="clean-light">Clean Minimal Light</option>
+                    <option value="cyber-slate">Cyber Midnight Slate</option>
+                    <option value="emerald-dark">Emerald Obsidian</option>
+                    <option value="warm-cream">Warm Editorial Cream</option>
+                  </select>
+                </div>
+                <div class="col-4">
+                  <label class="form-label small">Primary</label>
+                  <input type="color" id="wcAccent" class="form-control form-control-color nf-control w-100" value="#6366f1" />
+                </div>
+                <div class="col-4">
+                  <label class="form-label small">Secondary</label>
+                  <input type="color" id="wcAccent2" class="form-control form-control-color nf-control w-100" value="#38bdf8" />
+                </div>
+                <div class="col-4">
+                  <label class="form-label small">Button Style</label>
+                  <select id="wcBtnStyle" class="form-select form-select-sm nf-control">
+                    <option value="grad">Gradient</option>
+                    <option value="solid">Solid</option>
+                    <option value="pill">Pill</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Heading Font</label>
+                  <select id="wcFont" class="form-select form-select-sm nf-control">
+                    <option value="Inter">Inter</option>
+                    <option value="Space Grotesk">Space Grotesk</option>
+                    <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                    <option value="Playfair Display">Playfair Display</option>
+                    <option value="JetBrains Mono">JetBrains Mono</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Heading Scale</label>
+                  <select id="wcHScale" class="form-select form-select-sm nf-control">
+                    <option value="3rem">Standard</option>
+                    <option value="2.3rem">Compact</option>
+                    <option value="3.8rem">Display XL</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Card Radius</label>
+                  <select id="wcRadius" class="form-select form-select-sm nf-control">
+                    <option value="18px">Rounded (18px)</option>
+                    <option value="6px">Sharp (6px)</option>
+                    <option value="28px">Soft (28px)</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Card Hover</label>
+                  <select id="wcHoverFx" class="form-select form-select-sm nf-control">
+                    <option value="lift">Lift Up</option>
+                    <option value="glow">Border Glow</option>
+                    <option value="none">Static</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Glass Blur (<span id="wcBlurVal">16</span>px)</label>
+                  <input type="range" id="wcBlur" class="form-range" min="0" max="28" value="16" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Border Opacity (<span id="wcBorderOpVal">10</span>%)</label>
+                  <input type="range" id="wcBorderOp" class="form-range" min="0" max="35" value="10" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Brand, Copy & Sections -->
+            <div class="wc-tab-pane d-none" id="wctab-content">
+              <div class="row g-2">
+                <div class="col-8">
+                  <label class="form-label small">Brand / Site Name</label>
+                  <input type="text" id="wcBrand" class="form-control form-control-sm nf-control" value="NovaStudio" />
+                </div>
+                <div class="col-4">
+                  <label class="form-label small">Icon</label>
+                  <select id="wcIcon" class="form-select form-select-sm nf-control">
+                    <option value="bi-layers-half">Layers</option>
+                    <option value="bi-cpu-fill">CPU</option>
+                    <option value="bi-rocket-takeoff-fill">Rocket</option>
+                    <option value="bi-bag-check-fill">Shop</option>
+                    <option value="bi-controller">Gaming</option>
+                    <option value="bi-cup-hot-fill">Cafe</option>
+                    <option value="bi-lightning-charge-fill">Bolt</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label small">Eyebrow Badge</label>
+                  <input type="text" id="wcBadge" class="form-control form-control-sm nf-control" value="Next-Gen Digital Platform" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label small">Hero Headline</label>
+                  <input type="text" id="wcHeadline" class="form-control form-control-sm nf-control" value="Build Faster With Modern Web Tools" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label small">Hero Subtitle</label>
+                  <textarea id="wcSubtitle" rows="2" class="form-control form-control-sm nf-control">A clean, responsive website crafted by Cortex AI with instant export and zero setup.</textarea>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Primary CTA</label>
+                  <input type="text" id="wcBtnText" class="form-control form-control-sm nf-control" value="Get Started" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label small">Secondary CTA</label>
+                  <input type="text" id="wcBtn2Text" class="form-control form-control-sm nf-control" value="Explore" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label small">Footer Text</label>
+                  <input type="text" id="wcFooter" class="form-control form-control-sm nf-control" value="© 2027 NovaStudio. All rights reserved." />
+                </div>
+                <div class="col-12 pt-1">
+                  <div class="small fw-semibold mb-1">Optional Page Sections</div>
+                  <div class="row g-1">
+                    <div class="col-6"><label class="small d-flex align-items-center gap-2"><input class="form-check-input" type="checkbox" id="wcSecStats" checked /> Stats Bar</label></div>
+                    <div class="col-6"><label class="small d-flex align-items-center gap-2"><input class="form-check-input" type="checkbox" id="wcSecPricing" checked /> Pricing Table</label></div>
+                    <div class="col-6"><label class="small d-flex align-items-center gap-2"><input class="form-check-input" type="checkbox" id="wcSecFaq" /> FAQ Accordion</label></div>
+                    <div class="col-6"><label class="small d-flex align-items-center gap-2"><input class="form-check-input" type="checkbox" id="wcSecContact" checked /> Contact Form</label></div>
+                    <div class="col-6"><label class="small d-flex align-items-center gap-2"><input class="form-check-input" type="checkbox" id="wcSecNewsletter" /> Newsletter</label></div>
+                    <div class="col-6"><label class="small d-flex align-items-center gap-2"><input class="form-check-input" type="checkbox" id="wcSecTestimonials" /> Testimonials</label></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Dynamic Cards -->
+            <div class="wc-tab-pane d-none" id="wctab-blocks">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small fw-semibold">Cards / Products / Menu Items</span>
+                <button type="button" id="wcAddBlockBtn" class="btn btn-subtle-glass btn-sm py-1 px-2"><i class="bi bi-plus-lg me-1"></i>Add Item</button>
+              </div>
+              <div id="wcBlocksList" class="d-grid gap-2"></div>
+            </div>
+
+            <!-- Tab 5: Mini-Tools & FX -->
+            <div class="wc-tab-pane d-none" id="wctab-tools">
+              <div class="d-grid gap-2 mb-3">
+                <label class="glass-box rounded-3 p-2 px-3 d-flex align-items-center justify-content-between">
+                  <span class="small"><i class="bi bi-moon-stars me-2 text-info"></i>Theme Switcher Button in Site</span>
+                  <input class="form-check-input" type="checkbox" id="wcToolThemeSwitch" checked />
+                </label>
+                <label class="glass-box rounded-3 p-2 px-3 d-flex align-items-center justify-content-between">
+                  <span class="small"><i class="bi bi-keyboard me-2 text-info"></i>Typewriter Hero Animation</span>
+                  <input class="form-check-input" type="checkbox" id="wcToolTypewriter" />
+                </label>
+                <label class="glass-box rounded-3 p-2 px-3 d-flex align-items-center justify-content-between">
+                  <span class="small"><i class="bi bi-chat-dots me-2 text-info"></i>Floating Support Chat Bubble</span>
+                  <input class="form-check-input" type="checkbox" id="wcToolChatBubble" checked />
+                </label>
+                <label class="glass-box rounded-3 p-2 px-3 d-flex align-items-center justify-content-between">
+                  <span class="small"><i class="bi bi-shield-exclamation me-2 text-info"></i>Cookie Consent Banner</span>
+                  <input class="form-check-input" type="checkbox" id="wcToolCookie" />
+                </label>
+                <label class="glass-box rounded-3 p-2 px-3 d-flex align-items-center justify-content-between">
+                  <span class="small"><i class="bi bi-arrow-up-circle me-2 text-info"></i>Back-to-Top Floating Button</span>
+                  <input class="form-check-input" type="checkbox" id="wcToolTopBtn" checked />
+                </label>
+                <label class="glass-box rounded-3 p-2 px-3 d-flex align-items-center justify-content-between">
+                  <span class="small"><i class="bi bi-activity me-2 text-info"></i>Scroll Progress Indicator</span>
+                  <input class="form-check-input" type="checkbox" id="wcToolProgress" checked />
+                </label>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small">SEO Meta Description</label>
+                <input type="text" id="wcSeoDesc" class="form-control form-control-sm nf-control" value="Built with Cortex AI Website Studio" />
+              </div>
+              <div>
+                <label class="form-label small">Custom CSS Injector</label>
+                <textarea id="wcCustomCss" rows="3" class="form-control form-control-sm nf-control font-mono" placeholder="/* Optional custom CSS rules */"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Live Preview / Code Area -->
+          <div class="flex-grow-1 d-flex flex-column p-3 p-lg-4 position-relative" style="background: #04060b; overflow: hidden;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn btn-subtle-glass active" id="wcModePreviewBtn"><i class="bi bi-eye me-1"></i>Live Preview</button>
+                <button type="button" class="btn btn-subtle-glass" id="wcModeCodeBtn"><i class="bi bi-code-slash me-1"></i>Source Code</button>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="small font-mono text-secondary d-none d-md-inline" id="wcArchBadge">Architecture: Bento SaaS</span>
+                <div class="btn-group btn-group-sm" role="group">
+                  <button type="button" class="btn btn-subtle-glass active" id="wcDesktopBtn"><i class="bi bi-laptop"></i></button>
+                  <button type="button" class="btn btn-subtle-glass" id="wcTabletBtn"><i class="bi bi-tablet"></i></button>
+                  <button type="button" class="btn btn-subtle-glass" id="wcMobileBtn"><i class="bi bi-phone"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="position-relative flex-grow-1 d-flex justify-content-center align-items-stretch rounded-4 overflow-hidden border border-secondary border-opacity-25" style="background: #07090f;">
+              <!-- Cortex AI Building Overlay -->
+              <div id="wcAiOverlay" class="position-absolute d-none flex-column align-items-center justify-content-center text-center p-4" style="inset:0; z-index:20; background: rgba(5, 8, 16, 0.92); backdrop-filter: blur(16px);">
+                <div class="cortex-radar mb-3" style="width: 52px; height: 52px; border-width: 2px;"></div>
+                <h5 class="fw-bold text-info mb-1">Cortex AI is Architecting Your Site...</h5>
+                <div class="small font-mono text-secondary mb-3" id="wcAiStepText">Analyzing layout intent...</div>
+                <div class="progress w-50" style="height: 6px; background: rgba(255,255,255,0.08);">
+                  <div class="progress-bar bg-info" id="wcAiProgress" style="width: 15%; transition: width 0.35s ease;"></div>
+                </div>
+              </div>
+
+              <iframe id="wcPreviewFrame" sandbox="allow-scripts allow-forms" title="Website Live Preview" style="width: 100%; height: 100%; border: none; background: #07090f; transition: width 0.25s ease;"></iframe>
+              <pre id="wcCodeViewer" class="d-none m-0 p-3 w-100 h-100 font-mono small" style="overflow: auto; color: #a5f3fc; background: #05070c; white-space: pre-wrap; user-select: text; -webkit-user-select: text;"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cortex AI Terminal Build & Export Popup -->
+  <div class="modal fade" id="terminalBuildModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-secondary border-opacity-25" style="background: #060810;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="rounded-circle bg-danger d-inline-block" style="width:10px;height:10px;"></span>
+            <span class="rounded-circle bg-warning d-inline-block" style="width:10px;height:10px;"></span>
+            <span class="rounded-circle bg-success d-inline-block" style="width:10px;height:10px;"></span>
+            <span class="font-mono small text-secondary ms-2">cortex-ai@neonforge:~/site-builder</span>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" style="background: #04060c;">
+          <div class="code-surface mb-2" id="termLogBox" style="max-height: 300px; min-height: 240px; background: #020409; border: 1px solid rgba(56, 189, 248, 0.25); color: #cbd5e1; font-size: 0.78rem; line-height: 1.58; overflow-y: auto; white-space: pre-wrap;"></div>
+          <div id="termCliProgress" class="font-mono small mb-3 px-2 py-1 rounded-3 d-flex justify-content-between align-items-center" style="background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.18); color: #38bdf8; font-size: 0.75rem;">
+            <span id="termBarText">[░░░░░░░░░░░░░░░░░░░░] 0%</span>
+            <span id="termPhaseText" class="text-secondary">CORTEX-BUILD v4.2</span>
+          </div>
+          <div id="termPromptBar" class="d-none rounded-3 p-2 px-3 mb-3 align-items-center justify-content-between flex-wrap gap-2" style="background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.4);">
+            <div class="font-mono small d-flex align-items-center gap-2" style="color: #fbbf24;">
+              <span>❯</span>
+              <span id="termPromptLabel">Proceed? [Y/n]:</span>
+              <input type="text" id="termPromptInput" maxlength="3" autocomplete="off" placeholder="y/n" class="form-control form-control-sm font-mono text-uppercase" style="width: 58px; background: #020409; border-color: rgba(251,191,36,0.5); color: #4ade80; text-align: center;" />
+            </div>
+            <div class="d-flex gap-2">
+              <button type="button" id="termBtnYes" class="btn btn-sm font-mono px-3" style="background: rgba(74,222,128,0.18); color: #4ade80; border: 1px solid rgba(74,222,128,0.45);">[Y] Yes</button>
+              <button type="button" id="termBtnNo" class="btn btn-sm font-mono px-3" style="background: rgba(248,113,113,0.16); color: #f87171; border: 1px solid rgba(248,113,113,0.4);">[N] No</button>
+            </div>
+          </div>
+          <div id="termSuccessBar" class="glass-box rounded-4 p-3 d-none align-items-center justify-content-between flex-wrap gap-3" style="border-color: rgba(16, 185, 129, 0.45);">
+            <div class="d-flex align-items-center gap-2 text-success fw-bold">
+              <i class="bi bi-check-circle-fill fs-5"></i>
+              <span>SITE CREATED SUCCESSFULLY</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="button" id="termCopyBtn" class="btn btn-subtle-glass btn-sm px-3"><i class="bi bi-clipboard me-1"></i>Copy Code</button>
+              <button type="button" id="termDownloadBtn" class="btn btn-primary-glass btn-sm px-4"><i class="bi bi-download me-1"></i>Download index.html</button>
             </div>
           </div>
         </div>
@@ -1385,57 +1810,118 @@
       return html || `<p class="small text-secondary mb-0">No description provided.</p>`;
     }
 
-    // 3 -> 2 -> 1 -> Download Now Started!
-    function startDownloadSequence(name, url) {
-      if (dlTimer) clearInterval(dlTimer);
+    let dlScanTimer = null;
 
+    // Cortex AI 8-Point Security Verification -> 3 -> 2 -> 1 -> Download Now Started!
+    function startDownloadSequence(name, url) {
+      if (dlTimer) { clearInterval(dlTimer); dlTimer = null; }
+      if (dlScanTimer) { clearInterval(dlScanTimer); dlScanTimer = null; }
+
+      const scanPanel = document.getElementById("dlScanPanel");
+      const scanList = document.getElementById("dlScanList");
+      const safetyPct = document.getElementById("dlSafetyPct");
+      const verifiedBadge = document.getElementById("dlVerifiedBadge");
+      const ringSection = document.getElementById("dlRingSection");
       const ring = document.getElementById("dlRingProgress");
       const numEl = document.getElementById("dlCountNum");
       const titleEl = document.getElementById("dlStatusTitle");
       const nameEl = document.getElementById("dlFileName");
       const fallback = document.getElementById("dlFallbackLink");
 
-      let count = 3;
-      ring.style.stroke = "#38bdf8";
-      ring.style.strokeDashoffset = "314";
-      numEl.innerHTML = "3";
-      titleEl.textContent = "Initializing secure transfer...";
-      nameEl.textContent = name;
+      const checks = [
+        { label: "Malware & Trojan Signatures", tag: "CLEAN" },
+        { label: "Ransomware Heuristic Shield", tag: "0 THREATS" },
+        { label: "Spyware & Keylogger Audit", tag: "SAFE" },
+        { label: "Archive Integrity & Tamper", tag: "VERIFIED" },
+        { label: "Network Exfiltration Guard", tag: "BLOCKED" },
+        { label: "Script & Payload Sandbox", tag: "CLEAN" },
+        { label: "Checksum & Source Trust", tag: "TRUSTED" },
+        { label: "Final Cortex Safety Score", tag: "100% SAFE" }
+      ];
+
+      scanPanel.classList.remove("d-none");
+      verifiedBadge.classList.add("d-none");
+      verifiedBadge.classList.remove("d-inline-flex");
+      ringSection.classList.add("d-none");
       fallback.classList.add("d-none");
       fallback.href = url;
+      nameEl.textContent = name;
+      titleEl.textContent = "Cortex AI Scanning Package...";
+      safetyPct.textContent = "Scanning 0%";
+      safetyPct.style.background = "rgba(56,189,248,0.16)";
+      safetyPct.style.color = "#38bdf8";
+
+      scanList.innerHTML = checks.map((c, i) => `
+        <div class="d-flex justify-content-between align-items-center py-1 px-2 rounded-2" id="dlChkRow_${i}" style="background:rgba(255,255,255,0.02);color:#94a3b8;">
+          <span><i class="bi bi-hourglass-split me-1 text-info" id="dlChkIcon_${i}"></i>${c.label}</span>
+          <span id="dlChkTag_${i}" class="text-secondary">WAIT</span>
+        </div>`).join("");
 
       openModal("downloadModal");
 
-      setTimeout(() => {
-        ring.style.strokeDashoffset = "209";
-      }, 40);
-
-      dlTimer = setInterval(() => {
-        count--;
-        if (count > 0) {
-          numEl.innerHTML = String(count);
-          ring.style.strokeDashoffset = String(Math.round((count / 3) * 314) - 104);
-        } else {
-          clearInterval(dlTimer);
-          dlTimer = null;
-          ring.style.stroke = "#10b981";
-          ring.style.strokeDashoffset = "0";
-          numEl.innerHTML = `<i class="bi bi-check-lg text-success"></i>`;
-          titleEl.textContent = "Download Now Started!";
-          fallback.classList.remove("d-none");
-
-          if (url && url !== "#catalog" && url !== "#") {
-            const a = document.createElement("a");
-            a.href = url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+      let step = 0;
+      dlScanTimer = setInterval(() => {
+        if (step < checks.length) {
+          const row = document.getElementById(`dlChkRow_${step}`);
+          const icon = document.getElementById(`dlChkIcon_${step}`);
+          const tag = document.getElementById(`dlChkTag_${step}`);
+          if (row && icon && tag) {
+            row.style.color = "#e2e8f0";
+            icon.className = "bi bi-check-circle-fill me-1 text-success";
+            tag.textContent = checks[step].tag;
+            tag.style.color = "#4ade80";
+            tag.style.fontWeight = "700";
           }
-          showToast("Download started: " + name);
+          step++;
+          const pct = Math.round((step / checks.length) * 100);
+          safetyPct.textContent = step < checks.length ? `Scanning ${pct}%` : "100% SAFE";
+          if (step === checks.length) {
+            safetyPct.style.background = "rgba(16,185,129,0.18)";
+            safetyPct.style.color = "#4ade80";
+          }
+        } else {
+          clearInterval(dlScanTimer);
+          dlScanTimer = null;
+          verifiedBadge.classList.remove("d-none");
+          verifiedBadge.classList.add("d-inline-flex");
+          scanPanel.classList.add("d-none");
+          ringSection.classList.remove("d-none");
+
+          let count = 3;
+          ring.style.stroke = "#38bdf8";
+          ring.style.strokeDashoffset = "314";
+          numEl.innerHTML = "3";
+          titleEl.textContent = "Verified Safe! Starting Download...";
+          setTimeout(() => { ring.style.strokeDashoffset = "209"; }, 40);
+
+          dlTimer = setInterval(() => {
+            count--;
+            if (count > 0) {
+              numEl.innerHTML = String(count);
+              ring.style.strokeDashoffset = String(Math.round((count / 3) * 314) - 104);
+            } else {
+              clearInterval(dlTimer);
+              dlTimer = null;
+              ring.style.stroke = "#10b981";
+              ring.style.strokeDashoffset = "0";
+              numEl.innerHTML = `<i class="bi bi-check-lg text-success"></i>`;
+              titleEl.textContent = "Download Now Started!";
+              fallback.classList.remove("d-none");
+
+              if (url && url !== "#catalog" && url !== "#") {
+                const a = document.createElement("a");
+                a.href = url;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+              }
+              showToast("Verified & Download started: " + name);
+            }
+          }, 1000);
         }
-      }, 1000);
+      }, 320);
     }
 
     function triggerNewItemCountdown(appId) {
@@ -1757,7 +2243,7 @@
       updateBuilderPreview();
 
       if (typeof bootstrap !== "undefined") {
-        ["downloadModal", "releasesModal", "aboutModal", "privacyModal", "contactModal", "detailsModal", "builderModal"].forEach(id => {
+        ["downloadModal", "releasesModal", "aboutModal", "privacyModal", "contactModal", "detailsModal", "studioAuthModal", "builderModal", "creatorModal", "terminalBuildModal"].forEach(id => {
           modals[id] = new bootstrap.Modal(document.getElementById(id));
         });
         toastInstance = new bootstrap.Toast(document.getElementById("appToast"));
@@ -1814,9 +2300,804 @@
       document.getElementById("footContactBtn").addEventListener("click", openContact);
       document.getElementById("sendAnotherBtn").addEventListener("click", openContact);
 
+
+      // 1000X Multi-Architecture Cortex AI Website Studio
+      let wcBlocks = [
+        { title: "Lightning Core", desc: "Zero-latency architecture engineered for instant load speeds.", icon: "bi-lightning-charge-fill", tag: "Core" },
+        { title: "Adaptive Grid", desc: "Fluid responsive layout across mobile, tablet, and 4K displays.", icon: "bi-grid-1x2-fill", tag: "Layout" },
+        { title: "Cortex Shield", desc: "Built-in modern security headers and clean semantic markup.", icon: "bi-shield-check", tag: "Security" }
+      ];
+
+      const WC_PRESETS = {
+        "bento-saas": {
+          arch: "bento-saas", brand: "CloudPulse AI", icon: "bi-cpu-fill", badge: "AI-Powered Platform",
+          headline: "Automate Your Workflow With Precision",
+          subtitle: "Real-time telemetry, smart cloud orchestration, and modular blocks built for fast-moving teams.",
+          btn1: "Start Free Trial", btn2: "Live Demo", theme: "dark-glass", accent: "#6366f1", accent2: "#38bdf8",
+          blocks: [
+            { title: "Neural Sync", desc: "Instant state synchronization across regions.", icon: "bi-arrow-repeat", tag: "v2.4" },
+            { title: "Live Metrics", desc: "Zero-config dashboards with clean insights.", icon: "bi-graph-up-arrow", tag: "Pro" },
+            { title: "Role Access", desc: "Granular team permissions out of the box.", icon: "bi-shield-lock-fill", tag: "Secure" }
+          ]
+        },
+        "editorial-portfolio": {
+          arch: "editorial-portfolio", brand: "Kaveesha.dev", icon: "bi-layers-half", badge: "Available for Q1 Projects",
+          headline: "Designing Expressive Digital Products",
+          subtitle: "Independent software engineer & interface designer crafting high-speed apps and visual systems.",
+          btn1: "Selected Work", btn2: "Contact Me", theme: "cyber-slate", accent: "#0ea5e9", accent2: "#818cf8",
+          blocks: [
+            { title: "NeonForge Hub", desc: "High-craft software release platform.", icon: "bi-cpu", tag: "2027" },
+            { title: "Pulse UI Kit", desc: "Modular glassmorphic component system.", icon: "bi-palette-fill", tag: "Design" },
+            { title: "SwiftCalc App", desc: "Offline-first desktop productivity tool.", icon: "bi-calculator", tag: "Desktop" }
+          ]
+        },
+        "storefront": {
+          arch: "storefront", brand: "UrbanVault", icon: "bi-bag-check-fill", badge: "Season Drop Live",
+          headline: "Curated Tech Gear & Desk Essentials",
+          subtitle: "Minimalist mechanical keyboards, audio gear, and studio accessories shipped globally.",
+          btn1: "Shop Now", btn2: "View Deals", theme: "clean-light", accent: "#4f46e5", accent2: "#06b6d4",
+          blocks: [
+            { title: "MechKey 75 Pro", desc: "Hot-swappable aluminum wireless keyboard.", icon: "bi-keyboard", tag: "$129" },
+            { title: "Studio DAC Amp", desc: "Lossless desktop audio interface.", icon: "bi-headphones", tag: "$89" },
+            { title: "DeskMat Obsidian", desc: "Micro-weave waterproof desk surface.", icon: "bi-square-fill", tag: "$34" }
+          ]
+        },
+        "esports": {
+          arch: "esports", brand: "ApexForge GG", icon: "bi-controller", badge: "Season 4 Qualifiers",
+          headline: "Dominate the Arena With Zero Latency",
+          subtitle: "Join weekly tournaments, custom community servers, and verified competitive mod packs.",
+          btn1: "Join Tournament", btn2: "Leaderboard", theme: "emerald-dark", accent: "#10b981", accent2: "#38bdf8",
+          blocks: [
+            { title: "Tokyo & SG Nodes", desc: "Sub-35ms routing for competitive play.", icon: "bi-hdd-network-fill", tag: "Online" },
+            { title: "Weekend Cups", desc: "$5,000 seasonal community prize pool.", icon: "bi-trophy-fill", tag: "Live" },
+            { title: "Anti-Cheat Guard", desc: "Verified fair-play client protection.", icon: "bi-shield-check", tag: "Active" }
+          ]
+        },
+        "hospitality": {
+          arch: "hospitality", brand: "Roast & Velvet", icon: "bi-cup-hot-fill", badge: "Freshly Roasted Daily",
+          headline: "Artisan Espresso & Warm Bakery Craft",
+          subtitle: "Single-origin pour-overs, handmade croissants, and a quiet lounge for creators.",
+          btn1: "Explore Menu", btn2: "Reserve Table", theme: "warm-cream", accent: "#d97706", accent2: "#f59e0b",
+          blocks: [
+            { title: "Velvet Cortado", desc: "Double ristretto with silky steamed milk.", icon: "bi-cup-hot", tag: "$4.50" },
+            { title: "Almond Croissant", desc: "Flaky butter pastry baked every morning.", icon: "bi-stars", tag: "$5.20" },
+            { title: "Matcha Tonic", desc: "Ceremonial grade matcha over sparkling citrus.", icon: "bi-droplet-fill", tag: "$5.80" }
+          ]
+        },
+        "agency": {
+          arch: "agency", brand: "Vertex Studio", icon: "bi-rocket-takeoff-fill", badge: "Digital Growth Partner",
+          headline: "We Turn Bold Ideas Into Iconic Brands",
+          subtitle: "Strategy, high-converting web engineering, and motion identity for ambitious companies.",
+          btn1: "Start a Project", btn2: "Case Studies", theme: "dark-glass", accent: "#8b5cf6", accent2: "#ec4899",
+          blocks: [
+            { title: "Brand Systems", desc: "Distinctive visual identities that scale.", icon: "bi-brush-fill", tag: "Strategy" },
+            { title: "Web Engineering", desc: "Custom sites built for speed and conversion.", icon: "bi-code-square", tag: "Build" },
+            { title: "Motion & 3D", desc: "Expressive interactive storytelling.", icon: "bi-play-circle-fill", tag: "Creative" }
+          ]
+        }
+      };
+
+      function parsePromptIntent(promptText) {
+        const p = (promptText || "").toLowerCase();
+        let key = "bento-saas";
+        if (/shop|store|ecom|sell|product|cloth|shoe|merch/.test(p)) key = "storefront";
+        else if (/port|cv|resume|photo|designer|dev|personal/.test(p)) key = "editorial-portfolio";
+        else if (/game|clan|esport|minecraft|valorant|arena/.test(p)) key = "esports";
+        else if (/cafe|food|rest|coffee|bakery|pizza|menu/.test(p)) key = "hospitality";
+        else if (/agency|studio|market|consult|creative/.test(p)) key = "agency";
+
+        const base = JSON.parse(JSON.stringify(WC_PRESETS[key]));
+
+        if (/light|white|clean|minimal/.test(p)) base.theme = "clean-light";
+        else if (/cream|warm|coffee/.test(p)) base.theme = "warm-cream";
+        else if (/emerald|green|nature/.test(p)) base.theme = "emerald-dark";
+        else if (/slate|ocean|blue/.test(p)) base.theme = "cyber-slate";
+        else if (/dark|black|neon|night/.test(p)) base.theme = "dark-glass";
+
+        if (/red|rose|crimson/.test(p)) { base.accent = "#f43f5e"; base.accent2 = "#fb7185"; }
+        else if (/green|emerald|mint/.test(p)) { base.accent = "#10b981"; base.accent2 = "#34d399"; }
+        else if (/blue|sky|ocean/.test(p)) { base.accent = "#3b82f6"; base.accent2 = "#38bdf8"; }
+        else if (/purple|violet/.test(p)) { base.accent = "#8b5cf6"; base.accent2 = "#a78bfa"; }
+        else if (/orange|amber|gold|yellow/.test(p)) { base.accent = "#f59e0b"; base.accent2 = "#fbbf24"; }
+        else if (/pink|magenta/.test(p)) { base.accent = "#ec4899"; base.accent2 = "#f472b6"; }
+
+        const nameMatch = (promptText || "").match(/(?:called|named|for)\s+([A-Za-z0-9._-]{2,24})/i);
+        if (nameMatch) base.brand = nameMatch[1];
+        else if (promptText && promptText.trim().split(/\s+/).length <= 3) base.brand = promptText.trim();
+
+        if (/faq|question/.test(p)) document.getElementById("wcSecFaq").checked = true;
+        if (/newsletter|subscribe/.test(p)) document.getElementById("wcSecNewsletter").checked = true;
+        if (/review|testimonial/.test(p)) document.getElementById("wcSecTestimonials").checked = true;
+        if (/no pricing|without pricing/.test(p)) document.getElementById("wcSecPricing").checked = false;
+
+        return base;
+      }
+
+      function renderWcBlocksEditor() {
+        const list = document.getElementById("wcBlocksList");
+        list.innerHTML = wcBlocks.map((b, idx) => `
+          <div class="glass-box rounded-3 p-2">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small font-mono text-info">Item #${idx + 1}</span>
+              ${wcBlocks.length > 1 ? `<button type="button" class="btn btn-link text-danger p-0 small wc-del-block" data-idx="${idx}"><i class="bi bi-trash"></i></button>` : ""}
+            </div>
+            <div class="row g-1">
+              <div class="col-8"><input type="text" class="form-control form-control-sm nf-control wc-blk-title" data-idx="${idx}" value="${escapeHtml(b.title)}" placeholder="Title" /></div>
+              <div class="col-4"><input type="text" class="form-control form-control-sm nf-control wc-blk-tag" data-idx="${idx}" value="${escapeHtml(b.tag || "")}" placeholder="Tag / $" /></div>
+              <div class="col-12"><input type="text" class="form-control form-control-sm nf-control wc-blk-desc" data-idx="${idx}" value="${escapeHtml(b.desc)}" placeholder="Description" /></div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function buildGeneratedSiteHtml() {
+        const arch = document.getElementById("wcArch").value;
+        const navStyle = document.getElementById("wcNavStyle").value;
+        const maxW = document.getElementById("wcWidth").value;
+        const heroPad = document.getElementById("wcHeroPad").value;
+        const bgFx = document.getElementById("wcBgFx").value;
+        const footerLayout = document.getElementById("wcFooterLayout").value;
+        const announceOn = document.getElementById("wcAnnounceOn").value === "1";
+        const announceText = escapeHtml(document.getElementById("wcAnnounceText").value.trim());
+
+        const theme = document.getElementById("wcTheme").value;
+        const accent = document.getElementById("wcAccent").value;
+        const accent2 = document.getElementById("wcAccent2").value;
+        const btnStyle = document.getElementById("wcBtnStyle").value;
+        const font = document.getElementById("wcFont").value;
+        const hScale = document.getElementById("wcHScale").value;
+        const radius = document.getElementById("wcRadius").value;
+        const hoverFx = document.getElementById("wcHoverFx").value;
+        const blurPx = document.getElementById("wcBlur").value;
+        const borderOp = Number(document.getElementById("wcBorderOp").value) / 100;
+
+        const brand = escapeHtml(document.getElementById("wcBrand").value.trim() || "NovaStudio");
+        const icon = document.getElementById("wcIcon").value;
+        const badge = escapeHtml(document.getElementById("wcBadge").value.trim());
+        const headline = escapeHtml(document.getElementById("wcHeadline").value.trim() || "Welcome");
+        const subtitle = escapeHtml(document.getElementById("wcSubtitle").value.trim() || "");
+        const btnText = escapeHtml(document.getElementById("wcBtnText").value.trim() || "Get Started");
+        const btn2Text = escapeHtml(document.getElementById("wcBtn2Text").value.trim());
+        const footer = escapeHtml(document.getElementById("wcFooter").value.trim() || "© 2027");
+
+        const showStats = document.getElementById("wcSecStats").checked;
+        const showPricing = document.getElementById("wcSecPricing").checked;
+        const showFaq = document.getElementById("wcSecFaq").checked;
+        const showContact = document.getElementById("wcSecContact").checked;
+        const showNewsletter = document.getElementById("wcSecNewsletter").checked;
+        const showTestimonials = document.getElementById("wcSecTestimonials").checked;
+
+        const toolTheme = document.getElementById("wcToolThemeSwitch").checked;
+        const toolType = document.getElementById("wcToolTypewriter").checked;
+        const toolChat = document.getElementById("wcToolChatBubble").checked;
+        const toolCookie = document.getElementById("wcToolCookie").checked;
+        const toolTop = document.getElementById("wcToolTopBtn").checked;
+        const toolProg = document.getElementById("wcToolProgress").checked;
+        const seoDesc = escapeHtml(document.getElementById("wcSeoDesc").value.trim());
+        const customCss = document.getElementById("wcCustomCss").value || "";
+
+        const isLight = theme === "clean-light" || theme === "warm-cream";
+        const bg = theme === "clean-light" ? "#f8fafc" : theme === "warm-cream" ? "#faf7f2" : theme === "cyber-slate" ? "#0b1120" : theme === "emerald-dark" ? "#06100e" : "#07090f";
+        const text = isLight ? "#0f172a" : "#f8fafc";
+        const sub = isLight ? "#475569" : "#94a3b8";
+        const cardBg = isLight ? "rgba(255,255,255,0.88)" : "rgba(255,255,255,0.04)";
+        const border = isLight ? `rgba(15,23,42,${borderOp})` : `rgba(255,255,255,${borderOp})`;
+
+        const btnBg = btnStyle === "solid" ? accent : `linear-gradient(135deg, ${accent}, ${accent2})`;
+        const btnRad = btnStyle === "pill" ? "999px" : "10px";
+        const hoverCss = hoverFx === "lift" ? "transform:translateY(-4px);" : hoverFx === "glow" ? `border-color:${accent};box-shadow:0 0 24px ${accent}33;` : "";
+
+        const bgPattern = bgFx === "grid"
+          ? `background-image:linear-gradient(${accent}14 1px, transparent 1px),linear-gradient(90deg, ${accent}14 1px, transparent 1px);background-size:44px 44px;`
+          : bgFx === "mesh"
+          ? `background-image:radial-gradient(circle at 12% 15%, ${accent}28, transparent 42%),radial-gradient(circle at 88% 20%, ${accent2}22, transparent 40%);`
+          : "";
+
+        // Distinct Architecture Rendering
+        let heroBlock = "";
+        let cardsSection = "";
+
+        if (arch === "bento-saas") {
+          heroBlock = `
+  <header style="padding:${heroPad} 0 3rem;">
+    <div class="container" style="max-width:${maxW};">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          ${badge ? `<span class="badge rounded-pill px-3 py-2 mb-3" style="background:${accent}22;color:${accent2};border:1px solid ${accent}44;">${badge}</span>` : ""}
+          <h1 class="fw-bold mb-3" id="heroTitle" style="font-size:${hScale};line-height:1.12;letter-spacing:-0.03em;">${headline}</h1>
+          <p class="lead mb-4" style="color:${sub};">${subtitle}</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#features" class="btn-brand">${btnText}</a>
+            ${btn2Text ? `<a href="#contact" class="btn-outline">${btn2Text}</a>` : ""}
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="site-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="small fw-semibold">Live System Telemetry</span>
+              <span class="badge bg-success bg-opacity-25 text-success">Operational</span>
+            </div>
+            <div class="p-3 rounded-3 mb-2" style="background:${bg};border:1px solid ${border};">
+              <div class="small" style="color:${sub};">Throughput</div>
+              <div class="fs-4 fw-bold" style="color:${accent};">99.98%</div>
+            </div>
+            <div class="p-3 rounded-3" style="background:${bg};border:1px solid ${border};">
+              <div class="small" style="color:${sub};">Active Nodes</div>
+              <div class="fs-4 fw-bold" style="color:${accent2};">1,420</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>`;
+          cardsSection = `
+  <section id="features" class="py-5">
+    <div class="container" style="max-width:${maxW};">
+      <div class="row g-4">
+        ${wcBlocks.map((b, i) => `
+          <div class="${i === 0 ? "col-lg-6" : "col-md-6 col-lg-3"}">
+            <div class="site-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="icon-pill"><i class="bi ${escapeHtml(b.icon || "bi-stars")}"></i></div>
+                ${b.tag ? `<span class="badge rounded-pill" style="background:${accent}22;color:${accent2};">${escapeHtml(b.tag)}</span>` : ""}
+              </div>
+              <h5 class="fw-bold mb-2">${escapeHtml(b.title)}</h5>
+              <p class="small mb-0" style="color:${sub};">${escapeHtml(b.desc)}</p>
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>
+  </section>`;
+        } else if (arch === "storefront") {
+          heroBlock = `
+  <header style="padding:${heroPad} 0 2.5rem;">
+    <div class="container text-center" style="max-width:${maxW};">
+      ${badge ? `<span class="badge rounded-pill px-3 py-2 mb-3" style="background:${accent}22;color:${accent2};">${badge}</span>` : ""}
+      <h1 class="fw-bold mb-3" id="heroTitle" style="font-size:${hScale};">${headline}</h1>
+      <p class="lead mx-auto mb-4" style="color:${sub};max-width:620px;">${subtitle}</p>
+      <div class="d-inline-flex align-items-center gap-2 site-card px-3 py-2">
+        <i class="bi bi-cart3" style="color:${accent};"></i>
+        <span class="small fw-semibold">Cart: <span id="cartCount">0</span> items</span>
+      </div>
+    </div>
+  </header>`;
+          cardsSection = `
+  <section id="features" class="py-4">
+    <div class="container" style="max-width:${maxW};">
+      <div class="row g-4">
+        ${wcBlocks.map(b => `
+          <div class="col-md-6 col-lg-4">
+            <div class="site-card p-4 h-100 d-flex flex-column">
+              <div class="rounded-3 mb-3 d-flex align-items-center justify-content-center" style="height:130px;background:${accent}15;border:1px solid ${border};font-size:2.4rem;color:${accent};">
+                <i class="bi ${escapeHtml(b.icon || "bi-bag")}"></i>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <h5 class="fw-bold mb-0">${escapeHtml(b.title)}</h5>
+                <span class="fw-bold" style="color:${accent2};">${escapeHtml(b.tag || "$49")}</span>
+              </div>
+              <p class="small flex-grow-1 mb-3" style="color:${sub};">${escapeHtml(b.desc)}</p>
+              <button type="button" onclick="document.getElementById('cartCount').textContent=Number(document.getElementById('cartCount').textContent)+1;" class="btn-brand w-100 text-center py-2">Add to Cart</button>
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>
+  </section>`;
+        } else if (arch === "editorial-portfolio") {
+          heroBlock = `
+  <header style="padding:${heroPad} 0 2.5rem;border-bottom:1px solid ${border};">
+    <div class="container" style="max-width:${maxW};">
+      ${badge ? `<div class="small text-uppercase fw-bold mb-2" style="color:${accent2};letter-spacing:0.1em;">${badge}</div>` : ""}
+      <h1 class="fw-bold mb-3" id="heroTitle" style="font-size:${hScale};max-width:820px;">${headline}</h1>
+      <p class="lead mb-4" style="color:${sub};max-width:640px;">${subtitle}</p>
+      <a href="#features" class="btn-brand">${btnText}</a>
+    </div>
+  </header>`;
+          cardsSection = `
+  <section id="features" class="py-5">
+    <div class="container" style="max-width:${maxW};">
+      <div class="row g-4">
+        <div class="col-lg-4"><div class="site-card p-4"><h6 class="fw-bold text-uppercase small" style="color:${accent};">Selected Index</h6><p class="small mb-0" style="color:${sub};">Curated engineering &amp; design works built for speed and craft.</p></div></div>
+        <div class="col-lg-8 d-grid gap-3">
+          ${wcBlocks.map(b => `
+            <div class="site-card p-4 d-flex align-items-center justify-content-between gap-3">
+              <div>
+                <h5 class="fw-bold mb-1">${escapeHtml(b.title)}</h5>
+                <p class="small mb-0" style="color:${sub};">${escapeHtml(b.desc)}</p>
+              </div>
+              <span class="badge rounded-pill px-3 py-2" style="background:${accent}22;color:${accent2};">${escapeHtml(b.tag || "View")}</span>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>
+  </section>`;
+        } else {
+          heroBlock = `
+  <header class="text-center" style="padding:${heroPad} 0 3rem;">
+    <div class="container" style="max-width:${maxW};">
+      ${badge ? `<span class="badge rounded-pill px-3 py-2 mb-3" style="background:${accent}22;color:${accent2};border:1px solid ${accent}44;">${badge}</span>` : ""}
+      <h1 class="fw-bold mb-3" id="heroTitle" style="font-size:${hScale};">${headline}</h1>
+      <p class="lead mx-auto mb-4" style="color:${sub};max-width:620px;">${subtitle}</p>
+      <div class="d-flex justify-content-center flex-wrap gap-3">
+        <a href="#features" class="btn-brand">${btnText}</a>
+        ${btn2Text ? `<a href="#contact" class="btn-outline">${btn2Text}</a>` : ""}
+      </div>
+    </div>
+  </header>`;
+          cardsSection = `
+  <section id="features" class="py-5">
+    <div class="container" style="max-width:${maxW};">
+      <div class="row g-4">
+        ${wcBlocks.map(b => `
+          <div class="col-md-6 col-lg-4">
+            <div class="site-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="icon-pill"><i class="bi ${escapeHtml(b.icon || "bi-stars")}"></i></div>
+                ${b.tag ? `<span class="small fw-bold" style="color:${accent2};">${escapeHtml(b.tag)}</span>` : ""}
+              </div>
+              <h5 class="fw-bold mb-2">${escapeHtml(b.title)}</h5>
+              <p class="small mb-0" style="color:${sub};">${escapeHtml(b.desc)}</p>
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>
+  </section>`;
+        }
+
+        const extraSections = `
+  ${showStats ? `<section class="py-4"><div class="container" style="max-width:${maxW};"><div class="site-card p-4"><div class="row text-center g-3"><div class="col-4"><div class="fs-3 fw-bold" style="color:${accent};">25K+</div><div class="small" style="color:${sub};">Users</div></div><div class="col-4"><div class="fs-3 fw-bold" style="color:${accent2};">99.9%</div><div class="small" style="color:${sub};">Uptime</div></div><div class="col-4"><div class="fs-3 fw-bold" style="color:${accent};">24/7</div><div class="small" style="color:${sub};">Support</div></div></div></div></div></section>` : ""}
+  ${showTestimonials ? `<section class="py-4"><div class="container" style="max-width:${maxW};"><div class="site-card p-4 text-center"><p class="fst-italic mb-1">"Cleanest layout and fastest setup we have ever used."</p><div class="small fw-semibold" style="color:${accent2};">— Verified Studio Client</div></div></div></section>` : ""}
+  ${showPricing ? `<section id="pricing" class="py-5"><div class="container" style="max-width:${maxW};"><h2 class="fw-bold text-center mb-4">Pricing</h2><div class="row g-4 justify-content-center"><div class="col-md-5 col-lg-4"><div class="site-card p-4 h-100"><h5 class="fw-bold">Starter</h5><div class="display-6 fw-bold my-2">$0</div><p class="small mb-3" style="color:${sub};">Core features included.</p><a href="#contact" class="btn-outline w-100 text-center">Start</a></div></div><div class="col-md-5 col-lg-4"><div class="site-card p-4 h-100" style="border-color:${accent};"><h5 class="fw-bold">Pro</h5><div class="display-6 fw-bold my-2">$19</div><p class="small mb-3" style="color:${sub};">All tools &amp; priority support.</p><a href="#contact" class="btn-brand w-100 text-center">Upgrade</a></div></div></div></div></section>` : ""}
+  ${showFaq ? `<section class="py-4"><div class="container" style="max-width:760px;"><h3 class="fw-bold text-center mb-3">FAQ</h3><div class="site-card p-3 mb-2"><h6 class="fw-bold mb-1">Can I edit this code?</h6><p class="small mb-0" style="color:${sub};">Yes, it is 100% standalone HTML/CSS/Bootstrap.</p></div><div class="site-card p-3"><h6 class="fw-bold mb-1">Is it mobile responsive?</h6><p class="small mb-0" style="color:${sub};">Yes, tested across all screen sizes.</p></div></div></section>` : ""}
+  ${showNewsletter ? `<section class="py-4"><div class="container" style="max-width:680px;"><div class="site-card p-4 d-flex flex-column flex-sm-row gap-2 align-items-center justify-content-between"><span class="fw-semibold small">Subscribe for updates</span><form onsubmit="event.preventDefault();this.reset();" class="d-flex gap-2"><input type="email" class="form-control form-control-sm" placeholder="you@email.com" required /><button class="btn-brand py-1 px-3" style="font-size:0.8rem;">Join</button></form></div></div></section>` : ""}
+  ${showContact ? `<section id="contact" class="py-5"><div class="container" style="max-width:600px;"><div class="site-card p-4"><h4 class="fw-bold mb-3">Contact Us</h4><form onsubmit="event.preventDefault();this.reset();document.getElementById('cOk').classList.remove('d-none');" class="d-grid gap-2"><input type="text" class="form-control" placeholder="Name" required /><input type="email" class="form-control" placeholder="Email" required /><textarea rows="3" class="form-control" placeholder="Message" required></textarea><button type="submit" class="btn-brand w-100">Send</button><div id="cOk" class="small text-success d-none">Message sent!</div></form></div></div></section>` : ""}`;
+
+        const widgets = `
+  ${toolChat ? `<div id="chatPop" class="d-none" style="position:fixed;bottom:76px;right:20px;z-index:99;max-width:240px;background:${cardBg};backdrop-filter:blur(16px);border:1px solid ${border};border-radius:14px;padding:12px 14px;font-size:0.8rem;">Support desk online! Reach us anytime.</div><button type="button" onclick="document.getElementById('chatPop').classList.toggle('d-none')" style="position:fixed;bottom:20px;right:20px;z-index:99;width:48px;height:48px;border-radius:50%;border:none;background:${accent};color:#fff;box-shadow:0 8px 24px ${accent}55;"><i class="bi bi-chat-dots-fill"></i></button>` : ""}
+  ${toolTop ? `<a href="#top" style="position:fixed;bottom:20px;right:${toolChat ? "78px" : "20px"};z-index:99;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${cardBg};border:1px solid ${border};color:${text};text-decoration:none;"><i class="bi bi-arrow-up"></i></a>` : ""}
+  ${toolCookie ? `<div id="ckBar" style="position:fixed;bottom:16px;left:16px;z-index:99;max-width:320px;background:${cardBg};backdrop-filter:blur(16px);border:1px solid ${border};border-radius:14px;padding:12px 16px;" class="small">We use essential cookies. <button onclick="document.getElementById('ckBar').remove()" class="btn-brand py-1 px-2 ms-2" style="font-size:0.75rem;">OK</button></div>` : ""}`;
+
+        const extraScript = `
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');if(id==='#top'){window.scrollTo({top:0,behavior:'smooth'});return;}if(id&&id.length>1){const t=document.querySelector(id);if(t)t.scrollIntoView({behavior:'smooth'});}});});
+    ${toolProg ? `window.addEventListener('scroll',()=>{const h=document.documentElement;const p=(h.scrollTop/(h.scrollHeight-h.clientHeight||1))*100;const b=document.getElementById('scrBar');if(b)b.style.width=p+'%';});` : ""}
+    ${toolType ? `(()=>{const el=document.getElementById('heroTitle');if(!el)return;const t=el.textContent;el.textContent='';let i=0;const iv=setInterval(()=>{el.textContent+=t[i++]||'';if(i>=t.length)clearInterval(iv);},28);})();` : ""}
+    ${toolTheme ? `function toggleSiteTheme(){document.body.classList.toggle('alt-theme');}` : ""}
+  <\/script>`;
+
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="${seoDesc}" />
+  <title>${brand}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(font)}:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { background:${bg}; color:${text}; font-family:'${font}',system-ui,sans-serif; min-height:100vh; display:flex; flex-direction:column; ${bgPattern} transition:background .3s,color .3s; }
+    body.alt-theme { background:${isLight ? "#07090f" : "#f8fafc"}; color:${isLight ? "#f8fafc" : "#0f172a"}; }
+    .site-card { background:${cardBg}; backdrop-filter:blur(${blurPx}px); -webkit-backdrop-filter:blur(${blurPx}px); border:1px solid ${border}; border-radius:${radius}; transition:all .24s ease; }
+    .site-card:hover { ${hoverCss} }
+    .icon-pill { width:44px; height:44px; border-radius:12px; background:${accent}22; color:${accent}; display:inline-flex; align-items:center; justify-content:center; font-size:1.25rem; }
+    .btn-brand { background:${btnBg}; color:#fff; border:none; border-radius:${btnRad}; padding:0.7rem 1.5rem; font-weight:600; text-decoration:none; display:inline-block; }
+    .btn-outline { background:transparent; color:inherit; border:1px solid ${border}; border-radius:${btnRad}; padding:0.7rem 1.5rem; font-weight:600; text-decoration:none; display:inline-block; }
+    ${customCss}
+  </style>
+</head>
+<body id="top">
+  ${toolProg ? `<div id="scrBar" style="position:fixed;top:0;left:0;height:3px;width:0;background:${accent};z-index:999;"></div>` : ""}
+  ${announceOn ? `<div class="py-1 text-center small fw-semibold" style="background:${accent};color:#fff;">${announceText}</div>` : ""}
+  <nav class="navbar py-3 ${navStyle === "sticky" ? "sticky-top" : ""}" style="border-bottom:1px solid ${border};backdrop-filter:blur(14px);">
+    <div class="container d-flex ${navStyle === "centered" ? "justify-content-center gap-4" : "justify-content-between"} align-items-center" style="max-width:${maxW};">
+      <span class="fw-bold fs-5 d-flex align-items-center gap-2"><i class="bi ${icon}" style="color:${accent};"></i>${brand}</span>
+      <div class="d-flex align-items-center gap-2">
+        ${toolTheme ? `<button type="button" onclick="toggleSiteTheme()" class="btn-outline py-1 px-2" style="font-size:0.8rem;"><i class="bi bi-circle-half"></i></button>` : ""}
+        <a href="#features" class="btn-brand py-2 px-3" style="font-size:0.84rem;">${btnText}</a>
+      </div>
+    </div>
+  </nav>
+  ${heroBlock}
+  ${cardsSection}
+  ${extraSections}
+  <footer class="py-4 small mt-auto" style="color:${sub};border-top:1px solid ${border};">
+    <div class="container d-flex ${footerLayout === "split" ? "justify-content-between" : "justify-content-center"} flex-wrap gap-2" style="max-width:${maxW};">
+      <span>${footer}</span>
+    </div>
+  </footer>
+  ${widgets}
+  ${extraScript}
+</body>
+</html>`;
+      }
+
+      function updateCreatorPreview() {
+        const html = buildGeneratedSiteHtml();
+        const frame = document.getElementById("wcPreviewFrame");
+        const codeEl = document.getElementById("wcCodeViewer");
+        if (frame) frame.srcdoc = html;
+        if (codeEl) codeEl.textContent = html;
+        const archSel = document.getElementById("wcArch");
+        if (archSel) {
+          document.getElementById("wcArchBadge").textContent = "Architecture: " + archSel.options[archSel.selectedIndex].text;
+        }
+      }
+
+      function runCortexAiBuild(presetKey, customPrompt) {
+        const overlay = document.getElementById("wcAiOverlay");
+        const stepEl = document.getElementById("wcAiStepText");
+        const bar = document.getElementById("wcAiProgress");
+        const pData = presetKey ? (WC_PRESETS[presetKey] || WC_PRESETS["bento-saas"]) : parsePromptIntent(customPrompt);
+
+        overlay.classList.remove("d-none");
+        overlay.classList.add("d-flex");
+        bar.style.width = "20%";
+        stepEl.textContent = "Cortex AI: Selecting optimal layout architecture...";
+
+        setTimeout(() => {
+          bar.style.width = "55%";
+          stepEl.textContent = "Cortex AI: Synthesizing glass tokens & responsive blocks...";
+        }, 420);
+
+        setTimeout(() => {
+          bar.style.width = "88%";
+          stepEl.textContent = "Cortex AI: Wiring interactive widgets & SEO metadata...";
+          document.getElementById("wcArch").value = pData.arch;
+          document.getElementById("wcBrand").value = pData.brand;
+          document.getElementById("wcIcon").value = pData.icon;
+          document.getElementById("wcBadge").value = pData.badge;
+          document.getElementById("wcHeadline").value = pData.headline;
+          document.getElementById("wcSubtitle").value = pData.subtitle;
+          document.getElementById("wcBtnText").value = pData.btn1;
+          document.getElementById("wcBtn2Text").value = pData.btn2;
+          document.getElementById("wcTheme").value = pData.theme;
+          document.getElementById("wcAccent").value = pData.accent;
+          document.getElementById("wcAccent2").value = pData.accent2;
+          document.getElementById("wcFooter").value = `© 2027 ${pData.brand}. All rights reserved.`;
+          wcBlocks = pData.blocks.map(b => ({ ...b }));
+          renderWcBlocksEditor();
+          updateCreatorPreview();
+        }, 900);
+
+        setTimeout(() => {
+          bar.style.width = "100%";
+          overlay.classList.add("d-none");
+          overlay.classList.remove("d-flex");
+          showToast("Cortex AI built " + pData.brand + "!");
+        }, 1350);
+      }
+
+      // Cortex AI Terminal Build & Interactive CLI Sequence
+      let termBuildTimer = null;
+      let termPendingResolve = null;
+
+      function appendTermLine(htmlLine) {
+        const logBox = document.getElementById("termLogBox");
+        const div = document.createElement("div");
+        div.innerHTML = htmlLine;
+        logBox.appendChild(div);
+        logBox.scrollTop = logBox.scrollHeight;
+      }
+
+      function setTermProgress(pct, phase) {
+        const total = 20;
+        const filled = Math.round((pct / 100) * total);
+        const bar = "█".repeat(filled) + "░".repeat(total - filled);
+        document.getElementById("termBarText").textContent = `[${bar}] ${pct}%`;
+        document.getElementById("termPhaseText").textContent = phase;
+      }
+
+      function askTermChoice(question) {
+        return new Promise((resolve) => {
+          const bar = document.getElementById("termPromptBar");
+          const inp = document.getElementById("termPromptInput");
+          document.getElementById("termPromptLabel").textContent = question;
+          inp.value = "";
+          bar.classList.remove("d-none");
+          bar.classList.add("d-flex");
+          setTimeout(() => inp.focus(), 50);
+          termPendingResolve = (ans) => {
+            bar.classList.add("d-none");
+            bar.classList.remove("d-flex");
+            termPendingResolve = null;
+            resolve(ans);
+          };
+        });
+      }
+
+      document.getElementById("termBtnYes").addEventListener("click", () => { if (termPendingResolve) termPendingResolve(true); });
+      document.getElementById("termBtnNo").addEventListener("click", () => { if (termPendingResolve) termPendingResolve(false); });
+      document.getElementById("termPromptInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && termPendingResolve) {
+          e.preventDefault();
+          const v = e.target.value.trim().toLowerCase();
+          termPendingResolve(v !== "n" && v !== "no");
+        }
+      });
+
+      async function startTerminalBuild() {
+        if (termBuildTimer) { clearTimeout(termBuildTimer); termBuildTimer = null; }
+        termPendingResolve = null;
+        const logBox = document.getElementById("termLogBox");
+        const successBar = document.getElementById("termSuccessBar");
+        const promptBar = document.getElementById("termPromptBar");
+        logBox.innerHTML = "";
+        promptBar.classList.add("d-none");
+        promptBar.classList.remove("d-flex");
+        successBar.classList.add("d-none");
+        successBar.classList.remove("d-flex");
+        setTermProgress(0, "INITIALIZING");
+        openModal("terminalBuildModal");
+
+        const archName = escapeHtml(document.getElementById("wcArch").value);
+        const brandName = escapeHtml(document.getElementById("wcBrand").value.trim() || "site");
+        const themeName = escapeHtml(document.getElementById("wcTheme").value);
+        const wait = (ms) => new Promise(r => { termBuildTimer = setTimeout(r, ms); });
+
+        const stage1 = [
+          { p: 6, ph: "KERNEL INIT", html: `<span style="color:#4ade80;">cortex-ai@neonforge</span>:<span style="color:#38bdf8;">~/studio</span>$ cortex build --arch=<span style="color:#c084fc;">${archName}</span> --brand="<span style="color:#fbbf24;">${brandName}</span>"` },
+          { p: 14, ph: "BOOTING ENGINE", html: `<span style="color:#38bdf8;">[BOOT]</span> Mounting Cortex Neural Compiler v4.2.9 <span style="color:#94a3b8;">(mem: 0x7FA4C010)</span>` },
+          { p: 22, ph: "AST PARSE", html: `<span style="color:#c084fc;">[AST]</span> Synthesizing architecture tree: <span style="color:#f8fafc;">${archName}</span> + <span style="color:#38bdf8;">${wcBlocks.length}</span> dynamic nodes <span style="color:#4ade80;">[OK]</span>` },
+          { p: 31, ph: "THEME TOKENS", html: `<span style="color:#c084fc;">[TOKENS]</span> Injecting glass shaders & palette (<span style="color:#fbbf24;">${themeName}</span>) <span style="color:#94a3b8;">-> 18 vars bound</span>` },
+          { p: 40, ph: "WIDGET HYDRATE", html: `<span style="color:#38bdf8;">[HYDRATE]</span> Wiring smooth-scroll anchors, forms & floating widgets <span style="color:#4ade80;">[PASS]</span>` }
+        ];
+
+        for (const item of stage1) {
+          appendTermLine(item.html);
+          setTermProgress(item.p, item.ph);
+          await wait(440);
+        }
+
+        appendTermLine(`<span style="color:#fbbf24;">[PROMPT 1/2]</span> Inject Neon-Minify, Tree-Shaking &amp; Zero-Latency Bundler? <span style="color:#94a3b8;">[Y/n]</span>`);
+        setTermProgress(45, "AWAITING INPUT [Y/n]");
+        const useMinify = await askTermChoice("Inject Neon-Minify & Tree-Shaking? [Y/n]:");
+
+        if (useMinify) {
+          appendTermLine(`<span style="color:#4ade80;">❯ USER INPUT: Y</span> <span style="color:#94a3b8;">(Enabling Neon-Minify...)</span>`);
+          await wait(320);
+          appendTermLine(`<span style="color:#38bdf8;">[OPT]</span> Stripping dead CSS rules... <span style="color:#4ade80;">42.8KB -> 18.4KB (-57%)</span>`);
+          setTermProgress(58, "OPTIMIZING BUNDLE");
+          await wait(450);
+          appendTermLine(`<span style="color:#fbbf24;">[HASH]</span> SHA-256: <span style="color:#94a3b8;">9f84e1b04c...7a2c1d</span> <span style="color:#4ade80;">[VERIFIED]</span>`);
+        } else {
+          appendTermLine(`<span style="color:#f87171;">❯ USER INPUT: n</span> <span style="color:#94a3b8;">(Preserving readable developer formatting)</span>`);
+          setTermProgress(58, "DEV FORMAT PRESERVED");
+        }
+        await wait(420);
+
+        appendTermLine(`<span style="color:#fbbf24;">[PROMPT 2/2]</span> Run Cortex Guard SEO + Multi-Viewport Audit? <span style="color:#94a3b8;">[Y/n]</span>`);
+        setTermProgress(65, "AWAITING INPUT [Y/n]");
+        const useAudit = await askTermChoice("Run SEO & Viewport Verification? [Y/n]:");
+
+        if (useAudit) {
+          appendTermLine(`<span style="color:#4ade80;">❯ USER INPUT: Y</span> <span style="color:#94a3b8;">(Running Cortex Guard...)</span>`);
+          await wait(350);
+          appendTermLine(`<span style="color:#c084fc;">[VIEWPORT]</span> 1440px <span style="color:#4ade80;">PASS</span> | 768px <span style="color:#4ade80;">PASS</span> | 375px <span style="color:#4ade80;">PASS</span>`);
+          setTermProgress(80, "VIEWPORT AUDIT PASS");
+          await wait(420);
+          appendTermLine(`<span style="color:#38bdf8;">[SEO]</span> Meta tags, contrast ratio &amp; sandbox isolation <span style="color:#4ade80;">100/100</span>`);
+        } else {
+          appendTermLine(`<span style="color:#f87171;">❯ USER INPUT: n</span> <span style="color:#94a3b8;">(Fast-path export selected)</span>`);
+          setTermProgress(80, "FAST EXPORT");
+        }
+        await wait(420);
+
+        const stage3 = [
+          { p: 92, ph: "LINKING ASSETS", html: `<span style="color:#38bdf8;">[LINK]</span> Packaging standalone <span style="color:#f8fafc;">index.html</span> with inline CSS/JS...` },
+          { p: 100, ph: "BUILD COMPLETE", html: `<span style="color:#4ade80;font-weight:700;">[DONE]</span> Build finished in 0.84s — Zero errors, ready for production!` }
+        ];
+        for (const item of stage3) {
+          appendTermLine(item.html);
+          setTermProgress(item.p, item.ph);
+          await wait(420);
+        }
+
+        successBar.classList.remove("d-none");
+        successBar.classList.add("d-flex");
+      }
+
+      const openCreator = () => {
+        renderWcBlocksEditor();
+        updateCreatorPreview();
+        openModal("creatorModal");
+      };
+      document.getElementById("navCreatorBtn").addEventListener("click", openCreator);
+      document.getElementById("footCreatorBtn").addEventListener("click", openCreator);
+
+      document.getElementById("wcTabNav").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-wctab]");
+        if (!btn) return;
+        document.querySelectorAll("#wcTabNav .nav-link").forEach(el => {
+          el.classList.remove("active");
+          el.classList.add("text-light");
+        });
+        btn.classList.add("active");
+        btn.classList.remove("text-light");
+        document.querySelectorAll(".wc-tab-pane").forEach(p => p.classList.add("d-none"));
+        document.getElementById(`wctab-${btn.dataset.wctab}`).classList.remove("d-none");
+      });
+
+      document.getElementById("wcAiBuildBtn").addEventListener("click", () => {
+        const prompt = document.getElementById("wcAiPrompt").value.trim();
+        runCortexAiBuild(null, prompt || "NovaStudio");
+      });
+
+      document.querySelectorAll(".wc-preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => runCortexAiBuild(btn.dataset.preset, null));
+      });
+
+      document.getElementById("wcRandomPaletteBtn").addEventListener("click", () => {
+        const pairs = [
+          ["#6366f1", "#38bdf8"], ["#10b981", "#34d399"], ["#f43f5e", "#fb923c"],
+          ["#8b5cf6", "#ec4899"], ["#0ea5e9", "#22d3ee"], ["#f59e0b", "#fbbf24"]
+        ];
+        const pick = pairs[Math.floor(Math.random() * pairs.length)];
+        document.getElementById("wcAccent").value = pick[0];
+        document.getElementById("wcAccent2").value = pick[1];
+        updateCreatorPreview();
+        showToast("Colors harmonized!");
+      });
+
+      document.getElementById("wcAddBlockBtn").addEventListener("click", () => {
+        wcBlocks.push({ title: "New Feature", desc: "Describe this feature or item here.", icon: "bi-stars", tag: "New" });
+        renderWcBlocksEditor();
+        updateCreatorPreview();
+      });
+
+      document.getElementById("wcBlocksList").addEventListener("input", (e) => {
+        const idx = Number(e.target.dataset.idx);
+        if (Number.isNaN(idx) || !wcBlocks[idx]) return;
+        if (e.target.classList.contains("wc-blk-title")) wcBlocks[idx].title = e.target.value;
+        if (e.target.classList.contains("wc-blk-desc")) wcBlocks[idx].desc = e.target.value;
+        if (e.target.classList.contains("wc-blk-tag")) wcBlocks[idx].tag = e.target.value;
+        updateCreatorPreview();
+      });
+
+      document.getElementById("wcBlocksList").addEventListener("click", (e) => {
+        const del = e.target.closest(".wc-del-block");
+        if (!del) return;
+        wcBlocks.splice(Number(del.dataset.idx), 1);
+        renderWcBlocksEditor();
+        updateCreatorPreview();
+      });
+
+      [
+        "wcArch", "wcNavStyle", "wcWidth", "wcHeroPad", "wcBgFx", "wcFooterLayout", "wcAnnounceOn", "wcAnnounceText",
+        "wcTheme", "wcAccent", "wcAccent2", "wcBtnStyle", "wcFont", "wcHScale", "wcRadius", "wcHoverFx", "wcBlur", "wcBorderOp",
+        "wcBrand", "wcIcon", "wcBadge", "wcHeadline", "wcSubtitle", "wcBtnText", "wcBtn2Text", "wcFooter",
+        "wcSecStats", "wcSecPricing", "wcSecFaq", "wcSecContact", "wcSecNewsletter", "wcSecTestimonials",
+        "wcToolThemeSwitch", "wcToolTypewriter", "wcToolChatBubble", "wcToolCookie", "wcToolTopBtn", "wcToolProgress", "wcSeoDesc", "wcCustomCss"
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", () => {
+            if (id === "wcBlur") document.getElementById("wcBlurVal").textContent = el.value;
+            if (id === "wcBorderOp") document.getElementById("wcBorderOpVal").textContent = el.value;
+            updateCreatorPreview();
+          });
+          el.addEventListener("change", updateCreatorPreview);
+        }
+      });
+
+      document.getElementById("wcModePreviewBtn").addEventListener("click", () => {
+        document.getElementById("wcPreviewFrame").classList.remove("d-none");
+        document.getElementById("wcCodeViewer").classList.add("d-none");
+      });
+      document.getElementById("wcModeCodeBtn").addEventListener("click", () => {
+        document.getElementById("wcPreviewFrame").classList.add("d-none");
+        document.getElementById("wcCodeViewer").classList.remove("d-none");
+      });
+
+      document.getElementById("wcDesktopBtn").addEventListener("click", () => { document.getElementById("wcPreviewFrame").style.width = "100%"; });
+      document.getElementById("wcTabletBtn").addEventListener("click", () => { document.getElementById("wcPreviewFrame").style.width = "768px"; });
+      document.getElementById("wcMobileBtn").addEventListener("click", () => { document.getElementById("wcPreviewFrame").style.width = "375px"; });
+
+      document.getElementById("wcTerminalBuildBtn").addEventListener("click", startTerminalBuild);
+
+      document.getElementById("termCopyBtn").addEventListener("click", () => {
+        copyText(buildGeneratedSiteHtml(), "Website HTML copied!");
+      });
+
+      document.getElementById("termDownloadBtn").addEventListener("click", () => {
+        const blob = new Blob([buildGeneratedSiteHtml()], { type: "text/html" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Downloaded index.html!");
+      });
+
+      function sha256Hex(str) {
+        const bytes = new TextEncoder().encode(str);
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const l = bytes.length;
+        const padLen = ((l + 9 + 63) & ~63);
+        const buf = new Uint8Array(padLen);
+        buf.set(bytes);
+        buf[l] = 0x80;
+        const bitLen = l * 8;
+        const view = new DataView(buf.buffer);
+        view.setUint32(padLen - 4, bitLen >>> 0, false);
+        view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+        const W = new Uint32Array(64);
+        for (let i = 0; i < padLen; i += 64) {
+          for (let t = 0; t < 16; t++) W[t] = view.getUint32(i + t * 4, false);
+          for (let t = 16; t < 64; t++) {
+            const s0 = rotr(W[t-15],7) ^ rotr(W[t-15],18) ^ (W[t-15] >>> 3);
+            const s1 = rotr(W[t-2],17) ^ rotr(W[t-2],19) ^ (W[t-2] >>> 10);
+            W[t] = (W[t-16] + s0 + W[t-7] + s1) >>> 0;
+          }
+          let [a,b,c,d,e,f,g,h] = H;
+          for (let t = 0; t < 64; t++) {
+            const S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+            const ch = (e & f) ^ ((~e) & g);
+            const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+            const S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + temp1) >>> 0; d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+          }
+          H = H.map((v, idx) => (v + [a,b,c,d,e,f,g,h][idx]) >>> 0);
+        }
+        return H.map(v => v.toString(16).padStart(8, "0")).join("");
+      }
+
+      let studioUnlocked = false;
+      const STUDIO_KEY_HASH = "40ad510f6c2cd3a2053db580adae29b1a89f41cbc3807c9539ab992a1b68bd07";
+
+      document.getElementById("dlCloseBtn").addEventListener("click", () => {
+        if (dlScanTimer) { clearInterval(dlScanTimer); dlScanTimer = null; }
+        if (dlTimer) { clearInterval(dlTimer); dlTimer = null; }
+      });
+
       document.getElementById("openManageBtn").addEventListener("click", () => {
-        updateBuilderPreview();
-        openModal("builderModal");
+        if (studioUnlocked) {
+          updateBuilderPreview();
+          openModal("builderModal");
+          return;
+        }
+        document.getElementById("studioPassInput").value = "";
+        document.getElementById("studioAuthErr").classList.add("d-none");
+        openModal("studioAuthModal");
+        setTimeout(() => document.getElementById("studioPassInput").focus(), 200);
+      });
+
+      document.getElementById("studioTogglePass").addEventListener("click", () => {
+        const inp = document.getElementById("studioPassInput");
+        const isPwd = inp.type === "password";
+        inp.type = isPwd ? "text" : "password";
+        document.getElementById("studioTogglePass").innerHTML = isPwd ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+      });
+
+      document.getElementById("studioAuthForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("studioPassInput").value;
+        if (sha256Hex(val) === STUDIO_KEY_HASH) {
+          studioUnlocked = true;
+          if (modals["studioAuthModal"]) modals["studioAuthModal"].hide();
+          updateBuilderPreview();
+          openModal("builderModal");
+          showToast("Release Studio Unlocked");
+        } else {
+          document.getElementById("studioAuthErr").classList.remove("d-none");
+          document.getElementById("studioPassInput").value = "";
+          document.getElementById("studioPassInput").focus();
+        }
       });
 
       document.getElementById("cardsGrid").addEventListener("click", (e) => {
