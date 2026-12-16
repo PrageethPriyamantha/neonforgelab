@@ -24,5 +24,18 @@
     "notes": "Any",
     "checksum": "None",
     "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/temp01/neonforge-template-pack.zip"
-  }
+  },
+  {
+  "id": "nf-1797440012037",
+  "name": "Neon QR Studio",
+  "version": "1.0.0",
+  "category": "android",
+  "format": "apk",
+  "size": "61MB",
+  "date": "2026-12-16",
+  "description": "NeonQR — QR & Barcode Studio (Android)\nBy NeonForge-Lab\n\nNeonQR is a fast, vibrant, offline-first QR & Barcode Studio built for effortless creating and scanning. Design custom colorful QR codes for Wi-Fi networks, website URLs, WhatsApp links, phone numbers, emails, and plain text, or scan any QR code and retail barcode in real time.\n\nKey Features\n• Custom QR Studio: Style codes with custom neon colors, dark or light cards, circular dots, and rounded eyes, then share or save as high-resolution PNG images.\n• Instant Camera Scanner: Fast QR & barcode recognition with flashlight toggle and automatic detection of Wi-Fi credentials, links, and WhatsApp contacts.\n• 5 Animated Aurora Themes: Switch between Cyber Aurora, Neon Sunset, Emerald Cosmos, Royal Velvet, and Solar Flare, plus Vibrant Dark, AMOLED, and Glass Light modes.\n• Private Local History: Automatically saves up to 300 created and scanned codes locally on your device with search and favorites — no login required.\n\nApp Info\n• File Name: NeonQR.apk\n• Version: v1.0.0\n• Platform: Android 5.0+\n• Developer: NeonForge-Lab\n• Account / Login: Not required",
+  "notes": "How to Install 1. Tap Download to save NeonQR.apk to your Android phone. 2. Open the downloaded file from your Notifications or Downloads folder. 3. If prompted, tap Settings and enable Allow from this source (Install unknown apps). 4. Tap Install, then Open to start using NeonQR.",
+  "checksum": "None",
+  "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/cortex_cal/Neon.QR.apk"
+}
   ]
