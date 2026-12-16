@@ -10,10 +10,10 @@
   <style>
     :root {
       --bg-base: #07090f;
-      --bg-panel: rgba(255, 255, 255, 0.036);
-      --bg-panel-hover: rgba(255, 255, 255, 0.065);
-      --border-glass: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(129, 140, 248, 0.42);
+      --bg-panel: rgba(255, 255, 255, 0.038);
+      --bg-panel-hover: rgba(255, 255, 255, 0.068);
+      --border-glass: rgba(255, 255, 255, 0.095);
+      --border-hover: rgba(129, 140, 248, 0.45);
       --accent: #6366f1;
       --accent-2: #38bdf8;
       --emerald: #10b981;
@@ -42,6 +42,10 @@
       -webkit-user-select: none;
       -moz-user-select: none;
       -ms-user-select: none;
+    }
+
+    body.gate-locked {
+      overflow: hidden;
     }
 
     input, textarea, select {
@@ -154,6 +158,18 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    @keyframes shakeBox {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake-anim {
+      animation: shakeBox 0.36s ease;
+    }
+
     /* Compact Top Cortex AI Continuous Scan Strip */
     .cortex-strip {
       background: rgba(10, 14, 24, 0.92);
@@ -208,15 +224,15 @@
     /* Glassmorphism */
     .glass-box {
       background: var(--bg-panel);
-      backdrop-filter: blur(20px) saturate(155%);
-      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--border-glass);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.34);
     }
 
     /* Navbar */
     .nf-navbar {
-      background: rgba(7, 9, 15, 0.76);
+      background: rgba(7, 9, 15, 0.78);
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
       border-bottom: 1px solid var(--border-glass);
@@ -263,7 +279,7 @@
 
     .nav-btn-link:hover {
       color: var(--text-main);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     /* Real-time LIVE Button */
@@ -305,7 +321,7 @@
 
     /* Hero */
     .hero-wrap {
-      padding: 3.4rem 0 2.2rem;
+      padding: 3.2rem 0 2.1rem;
       animation: hudAppear 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
@@ -321,20 +337,21 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Robotic HUD Card */
+    /* Enhanced Glassmorphic Release Card */
     .release-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.018) 100%);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       border: 1px solid var(--border-glass);
-      border-radius: 18px;
+      border-radius: 20px;
       position: relative;
       overflow: hidden;
       height: 100%;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-      animation: hudAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 30px rgba(0, 0, 0, 0.28);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.32s ease;
+      animation: hudAppear 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .release-card::before {
@@ -344,38 +361,92 @@
       left: -100%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.06), transparent);
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.07), transparent);
       transform: skewX(-18deg);
-      transition: left 0.65s ease;
+      transition: left 0.7s ease;
       pointer-events: none;
     }
 
     .release-card:hover::before {
-      left: 140%;
+      left: 145%;
     }
 
     .release-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-6px);
       border-color: var(--border-hover);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 22px 46px rgba(0, 0, 0, 0.48), 0 0 28px rgba(99, 102, 241, 0.12);
+    }
+
+    /* Rich Description Box inside Card */
+    .desc-box {
+      background: rgba(7, 10, 18, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-left: 3px solid rgba(99, 102, 241, 0.65);
+      border-radius: 12px;
+      padding: 0.78rem 0.9rem;
+      color: #cbd5e1;
+      font-size: 0.855rem;
+      line-height: 1.58;
+      flex-grow: 1;
+      white-space: pre-line;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .release-card:hover .desc-box {
+      background: rgba(7, 10, 18, 0.68);
+      border-left-color: #38bdf8;
+    }
+
+    /* 22-Second New Release Countdown Overlay */
+    .new-lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: rgba(8, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      transition: opacity 0.45s ease;
+    }
+
+    .countdown-ring-sm {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #38bdf8;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+      margin-bottom: 0.75rem;
     }
 
     .format-tile {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       flex-shrink: 0;
       border: 1px solid var(--border-glass);
     }
 
-    .tile-android { color: #34d399; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.28); }
-    .tile-windows { color: #60a5fa; background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.28); }
-    .tile-template { color: #f472b6; background: rgba(236, 72, 153, 0.12); border-color: rgba(236, 72, 153, 0.28); }
-    .tile-tools { color: #fbbf24; background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.28); }
+    .tile-android { color: #34d399; background: rgba(16, 185, 129, 0.13); border-color: rgba(16, 185, 129, 0.3); }
+    .tile-windows { color: #60a5fa; background: rgba(59, 130, 246, 0.13); border-color: rgba(59, 130, 246, 0.3); }
+    .tile-template { color: #f472b6; background: rgba(236, 72, 153, 0.13); border-color: rgba(236, 72, 153, 0.3); }
+    .tile-tools { color: #fbbf24; background: rgba(245, 158, 11, 0.13); border-color: rgba(245, 158, 11, 0.3); }
 
     .ext-pill {
       font-family: 'JetBrains Mono', monospace;
@@ -397,11 +468,12 @@
 
     /* Controls */
     .nf-control {
-      background-color: rgba(13, 17, 26, 0.82) !important;
+      background-color: rgba(13, 17, 26, 0.84) !important;
       border: 1px solid var(--border-glass) !important;
       color: var(--text-main) !important;
       border-radius: 10px;
       font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .nf-control:focus {
@@ -417,13 +489,14 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 14px rgba(79, 70, 229, 0.32);
-      transition: transform 0.18s ease, filter 0.2s ease;
+      transition: transform 0.18s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-primary-glass:hover {
       color: #fff;
       filter: brightness(1.1);
       transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 8px 20px rgba(79, 70, 229, 0.45);
     }
 
     .btn-subtle-glass {
@@ -445,11 +518,11 @@
     /* Animated Robotic Popup Modals */
     .modal-backdrop.show {
       backdrop-filter: blur(8px);
-      background-color: rgba(4, 6, 12, 0.72);
+      background-color: rgba(4, 6, 12, 0.74);
     }
 
     .modal-content {
-      background: rgba(11, 15, 25, 0.92);
+      background: rgba(11, 15, 25, 0.93);
       backdrop-filter: blur(26px) saturate(165%);
       -webkit-backdrop-filter: blur(26px) saturate(165%);
       border: 1px solid rgba(129, 140, 248, 0.32);
@@ -485,6 +558,98 @@
     @keyframes modalGridPulse {
       0% { background-position: 0 0; }
       100% { background-position: 28px 28px; }
+    }
+
+    /* Human Verification ("Not a Robot") Gate */
+    .robot-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(5, 7, 13, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .robot-gate.hidden-gate {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      max-width: 430px;
+      width: 100%;
+      border-radius: 22px;
+      padding: 2rem;
+      background: rgba(13, 17, 29, 0.94);
+      border: 1px solid rgba(129, 140, 248, 0.34);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      position: relative;
+      overflow: hidden;
+      animation: modalHudIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .verify-opt-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 0.9rem;
+      font-size: 1.4rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .verify-opt-btn:hover {
+      background: rgba(99, 102, 241, 0.16);
+      border-color: rgba(129, 140, 248, 0.55);
+      transform: translateY(-2px);
+    }
+
+    /* Download Countdown Modal Ring */
+    .dl-ring-wrap {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dl-ring-svg {
+      transform: rotate(-90deg);
+      width: 120px;
+      height: 120px;
+    }
+
+    .dl-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 7;
+    }
+
+    .dl-ring-progress {
+      fill: none;
+      stroke: #38bdf8;
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 314;
+      stroke-dashoffset: 314;
+      transition: stroke-dashoffset 0.95s linear, stroke 0.3s ease;
+    }
+
+    .dl-count-num {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #f8fafc;
     }
 
     .code-surface {
@@ -523,7 +688,37 @@
     }
   </style>
 </head>
-<body>
+<body class="gate-locked">
+
+  <!-- Human Verification ("Not a Robot") Gate -->
+  <div id="robotGate" class="robot-gate">
+    <div class="gate-card text-center" id="gateCardBox">
+      <div class="brand-emblem mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.3rem;">
+        <i class="bi bi-shield-check"></i>
+      </div>
+      <h5 class="fw-bold mb-1">Security Check</h5>
+      <p class="small mb-3" style="color: var(--text-sub);">Verify you are human to access <strong class="text-light">NeonForge-Lab</strong>.</p>
+
+      <div id="gateStep1">
+        <button type="button" id="notRobotCheckBtn" class="btn btn-subtle-glass w-100 py-3 d-flex align-items-center justify-content-between px-3">
+          <span class="d-flex align-items-center gap-2">
+            <i class="bi bi-square text-info fs-5" id="gateCheckboxIcon"></i>
+            <span class="fw-semibold">I am not a robot</span>
+          </span>
+          <span class="small font-mono text-secondary">Cortex Guard</span>
+        </button>
+      </div>
+
+      <div id="gateStep2" class="d-none mt-3">
+        <div class="small mb-2" style="color: var(--text-sub);">
+          Tap the <strong class="text-info" id="targetSymbolName">Shield</strong> icon to continue:
+        </div>
+        <div class="row g-2" id="symbolGrid"></div>
+      </div>
+
+      <div id="gateStatusMsg" class="small mt-3 d-none"></div>
+    </div>
+  </div>
 
   <!-- Robotic Animated Background -->
   <div class="robo-bg" aria-hidden="true">
@@ -683,6 +878,32 @@
     </div>
   </footer>
 
+  <!-- Animated Download Countdown Modal (3 -> 2 -> 1 -> Download Now Started!) -->
+  <div class="modal fade" id="downloadModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold"><i class="bi bi-cloud-arrow-down text-info me-2"></i>Preparing Download</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" id="dlCloseBtn"></button>
+        </div>
+        <div class="modal-body py-4">
+          <div class="dl-ring-wrap">
+            <svg class="dl-ring-svg" viewBox="0 0 120 120">
+              <circle class="dl-ring-bg" cx="60" cy="60" r="50"></circle>
+              <circle class="dl-ring-progress" id="dlRingProgress" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <div class="dl-count-num" id="dlCountNum">3</div>
+          </div>
+          <h5 class="fw-bold mb-1" id="dlStatusTitle">Preparing package...</h5>
+          <p class="small mb-3" style="color: var(--text-sub);" id="dlFileName">Package</p>
+          <a href="#" target="_blank" rel="noopener noreferrer" id="dlFallbackLink" class="btn btn-subtle-glass btn-sm px-3 d-none">
+            <i class="bi bi-box-arrow-up-right me-1"></i>Click here if download didn't start
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Releases Overview Popup Modal -->
   <div class="modal fade" id="releasesModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
@@ -799,7 +1020,7 @@
         </div>
         <div class="modal-body">
           <div class="d-flex flex-wrap gap-2 mb-3" id="modalBadges"></div>
-          <p class="text-light mb-3" id="modalDesc" style="white-space: pre-line;"></p>
+          <div class="desc-box mb-3" id="modalDesc"></div>
           <div class="row g-3 mb-3" id="modalMetaRow"></div>
           <div id="modalNotesWrap" class="mb-3 d-none">
             <div class="small fw-semibold mb-1" style="color: var(--text-sub);">Notes</div>
@@ -812,9 +1033,9 @@
         </div>
         <div class="modal-footer border-secondary border-opacity-25">
           <button type="button" class="btn btn-subtle-glass" data-bs-dismiss="modal">Close</button>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary-glass px-4" id="modalDownloadBtn">
+          <button type="button" class="btn btn-primary-glass px-4" id="modalDownloadBtn">
             <i class="bi bi-download me-2"></i>Download Now
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -827,7 +1048,7 @@
         <div class="modal-header border-secondary border-opacity-25">
           <div>
             <h5 class="modal-title fw-bold"><i class="bi bi-sliders text-info me-2"></i>Release Studio</h5>
-            <div class="small" style="color: var(--text-sub);">Generate and preview package entries for your catalog.</div>
+            <div class="small" style="color: var(--text-sub);">Create and preview package entries for your catalog.</div>
           </div>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
@@ -871,7 +1092,7 @@
                 </div>
                 <div class="col-12">
                   <label class="form-label small">Description *</label>
-                  <textarea id="bDesc" rows="2" class="form-control nf-control" placeholder="Package description..." required></textarea>
+                  <textarea id="bDesc" rows="3" class="form-control nf-control" placeholder="Detailed description of features, usage, and highlights..." required></textarea>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label small">Notes (Optional)</label>
@@ -939,8 +1160,8 @@
         category: "tools",
         format: "zip",
         size: "1.5 MB",
-        date: "2026-12-14",
-        description: "Dataset of 500k records available as a clean ZIP archive.",
+        date: "2026-12-16",
+        description: "Dataset of 500k structured records packaged in a clean, ready-to-use ZIP archive.",
         notes: "",
         checksum: "",
         downloadUrl: "#catalog"
@@ -949,8 +1170,31 @@
 
     let allApps = [];
     let lastGeneratedEntry = null;
+    let activeDetailsApp = null;
     const modals = {};
     let toastInstance = null;
+    let dlTimer = null;
+    const countdownTimers = {};
+    const pendingNewIds = {};
+
+    function getSeenIds() {
+      try {
+        const raw = localStorage.getItem("nf_seen_releases");
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function markSeenId(id) {
+      try {
+        const seen = getSeenIds();
+        if (!seen.includes(id)) {
+          seen.push(id);
+          localStorage.setItem("nf_seen_releases", JSON.stringify(seen));
+        }
+      } catch {}
+    }
 
     function openModal(id) {
       if (modals[id]) {
@@ -1014,6 +1258,83 @@
       return "ext-zip";
     }
 
+    // 3 -> 2 -> 1 -> Download Now Started!
+    function startDownloadSequence(name, url) {
+      if (dlTimer) clearInterval(dlTimer);
+
+      const ring = document.getElementById("dlRingProgress");
+      const numEl = document.getElementById("dlCountNum");
+      const titleEl = document.getElementById("dlStatusTitle");
+      const nameEl = document.getElementById("dlFileName");
+      const fallback = document.getElementById("dlFallbackLink");
+
+      let count = 3;
+      ring.style.stroke = "#38bdf8";
+      ring.style.strokeDashoffset = "314";
+      numEl.innerHTML = "3";
+      titleEl.textContent = "Initializing secure transfer...";
+      nameEl.textContent = name;
+      fallback.classList.add("d-none");
+      fallback.href = url;
+
+      openModal("downloadModal");
+
+      setTimeout(() => {
+        ring.style.strokeDashoffset = "209";
+      }, 40);
+
+      dlTimer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          numEl.innerHTML = String(count);
+          ring.style.strokeDashoffset = String(Math.round((count / 3) * 314) - 104);
+        } else {
+          clearInterval(dlTimer);
+          dlTimer = null;
+          ring.style.stroke = "#10b981";
+          ring.style.strokeDashoffset = "0";
+          numEl.innerHTML = `<i class="bi bi-check-lg text-success"></i>`;
+          titleEl.textContent = "Download Now Started!";
+          fallback.classList.remove("d-none");
+
+          if (url && url !== "#catalog" && url !== "#") {
+            const a = document.createElement("a");
+            a.href = url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }
+          showToast("Download started: " + name);
+        }
+      }, 1000);
+    }
+
+    function triggerNewItemCountdown(appId) {
+      if (countdownTimers[appId] || pendingNewIds[appId] !== undefined) return;
+      pendingNewIds[appId] = 22;
+
+      countdownTimers[appId] = setInterval(() => {
+        pendingNewIds[appId]--;
+        const overlay = document.getElementById(`lock-${appId}`);
+        const num = document.getElementById(`lock-num-${appId}`);
+        if (pendingNewIds[appId] > 0) {
+          if (num) num.textContent = `${pendingNewIds[appId]}s`;
+        } else {
+          clearInterval(countdownTimers[appId]);
+          delete countdownTimers[appId];
+          delete pendingNewIds[appId];
+          markSeenId(appId);
+          if (overlay) {
+            overlay.style.opacity = "0";
+            setTimeout(() => overlay.remove(), 450);
+          }
+          showToast("New release is now available!");
+        }
+      }, 1000);
+    }
+
     function buildCardHtml(app, isPreview = false) {
       const meta = getCategoryMeta(app.category);
       const extCls = getExtClass(app.format);
@@ -1025,26 +1346,36 @@
       if (app.size) metaLine.push(`<span><i class="bi bi-hdd me-1"></i>${escapeHtml(app.size)}</span>`);
       if (app.date) metaLine.push(`<span><i class="bi bi-calendar3 me-1"></i>${escapeHtml(app.date)}</span>`);
 
+      const isLockedNew = !isPreview && pendingNewIds[app.id] !== undefined && pendingNewIds[app.id] > 0;
+      const lockOverlay = isLockedNew ? `
+        <div class="new-lock-overlay" id="lock-${escapeHtml(app.id)}">
+          <div class="countdown-ring-sm" id="lock-num-${escapeHtml(app.id)}">${pendingNewIds[app.id]}s</div>
+          <div class="fw-bold text-info small mb-1"><i class="bi bi-stars me-1"></i>New Release Syncing</div>
+          <div class="small" style="color: var(--text-sub);">${escapeHtml(app.name)} will appear in a moment</div>
+        </div>
+      ` : "";
+
       const actionButtons = isPreview
         ? `<button type="button" class="btn btn-primary-glass flex-grow-1 py-2" disabled><i class="bi bi-download me-1"></i>Download .${escapeHtml((app.format || "zip").toUpperCase())}</button>`
-        : `<a href="${escapeHtml(app.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary-glass flex-grow-1 py-2 download-trigger"><i class="bi bi-download me-1"></i>Download .${escapeHtml((app.format || "zip").toUpperCase())}</a>
+        : `<button type="button" class="btn btn-primary-glass flex-grow-1 py-2 download-trigger" data-id="${escapeHtml(app.id)}"><i class="bi bi-download me-1"></i>Download .${escapeHtml((app.format || "zip").toUpperCase())}</button>
            <button type="button" class="btn btn-subtle-glass px-3 details-trigger" data-id="${escapeHtml(app.id)}" title="Details"><i class="bi bi-info-circle"></i></button>`;
 
       return `
         <div class="release-card p-4">
+          ${lockOverlay}
           <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
             <div class="d-flex align-items-center gap-3">
               <div class="format-tile ${meta.tile}">
                 <i class="bi ${meta.icon}"></i>
               </div>
               <div>
-                <h5 class="fw-bold mb-1 text-light" style="font-size: 1.05rem;">${escapeHtml(app.name)}</h5>
+                <h5 class="fw-bold mb-1 text-light" style="font-size: 1.06rem;">${escapeHtml(app.name)}</h5>
                 <div class="small" style="color: var(--text-sub);">${escapeHtml(subParts.join(" · "))}</div>
               </div>
             </div>
             <span class="ext-pill ${extCls}">.${escapeHtml(app.format || "zip")}</span>
           </div>
-          <p class="small flex-grow-1 mb-3" style="color: var(--text-sub); white-space: pre-line; line-height: 1.55;">${escapeHtml(app.description)}</p>
+          <div class="desc-box mb-3">${escapeHtml(app.description)}</div>
           ${metaLine.length ? `<div class="d-flex align-items-center justify-content-between small font-mono mb-3 pt-2 border-top border-secondary border-opacity-25" style="color: var(--text-dim);">${metaLine.join("")}</div>` : ""}
           <div class="d-flex gap-2">
             ${actionButtons}
@@ -1101,7 +1432,7 @@
                   <div class="small" style="color: var(--text-sub);">${escapeHtml(app.size)} ${app.date ? "&bull; " + escapeHtml(app.date) : ""}</div>
                 </div>
               </div>
-              <a href="${escapeHtml(app.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary-glass px-3">Download</a>
+              <button type="button" class="btn btn-sm btn-primary-glass px-3 modal-dir-dl" data-id="${escapeHtml(app.id)}">Download</button>
             </div>
           `;
         }).join("")}</div>`;
@@ -1112,13 +1443,13 @@
     function openDetails(id) {
       const app = allApps.find(item => item.id === id);
       if (!app) return;
+      activeDetailsApp = app;
 
       const meta = getCategoryMeta(app.category);
       const ver = cleanVersion(app.version);
 
       document.getElementById("modalTitle").textContent = app.name;
       document.getElementById("modalDesc").textContent = app.description || "";
-      document.getElementById("modalDownloadBtn").href = app.downloadUrl || "#";
 
       document.getElementById("modalBadges").innerHTML = `
         <span class="ext-pill ${getExtClass(app.format)}">.${escapeHtml(app.format || "zip")}</span>
@@ -1175,6 +1506,10 @@
         const data = await res.json();
         if (Array.isArray(data)) {
           allApps = data.map(normalizeItem);
+          const seen = getSeenIds();
+          if (allApps.length > 0 && !seen.includes(allApps[0].id)) {
+            triggerNewItemCountdown(allApps[0].id);
+          }
           statusEl.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Real-Time Synced`;
           renderApps();
           return;
@@ -1184,6 +1519,67 @@
         statusEl.innerHTML = `<i class="bi bi-activity me-1"></i>Live Preview`;
         renderApps();
       }
+    }
+
+    function initRobotGate() {
+      const gate = document.getElementById("robotGate");
+      const cardBox = document.getElementById("gateCardBox");
+      const checkBtn = document.getElementById("notRobotCheckBtn");
+      const step2 = document.getElementById("gateStep2");
+      const symbolGrid = document.getElementById("symbolGrid");
+      const targetNameEl = document.getElementById("targetSymbolName");
+      const statusMsg = document.getElementById("gateStatusMsg");
+
+      const symbols = [
+        { key: "shield", label: "Shield", icon: "bi-shield-lock-fill" },
+        { key: "cpu", label: "Processor", icon: "bi-cpu-fill" },
+        { key: "key", label: "Key", icon: "bi-key-fill" },
+        { key: "rocket", label: "Rocket", icon: "bi-rocket-takeoff-fill" }
+      ];
+
+      let target = symbols[0];
+
+      function renderChallenge() {
+        const shuffled = [...symbols].sort(() => Math.random() - 0.5);
+        target = shuffled[Math.floor(Math.random() * shuffled.length)];
+        targetNameEl.textContent = target.label;
+        symbolGrid.innerHTML = shuffled.map(s => `
+          <div class="col-3">
+            <button type="button" class="verify-opt-btn w-100" data-sym="${s.key}" aria-label="${s.label}">
+              <i class="bi ${s.icon}"></i>
+            </button>
+          </div>
+        `).join("");
+      }
+
+      checkBtn.addEventListener("click", () => {
+        document.getElementById("gateCheckboxIcon").className = "bi bi-check-square-fill text-info fs-5";
+        checkBtn.disabled = true;
+        renderChallenge();
+        step2.classList.remove("d-none");
+      });
+
+      symbolGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".verify-opt-btn");
+        if (!btn) return;
+        if (btn.dataset.sym === target.key) {
+          statusMsg.className = "small mt-3 text-success fw-semibold";
+          statusMsg.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Verified! Access Granted.`;
+          statusMsg.classList.remove("d-none");
+          setTimeout(() => {
+            gate.classList.add("hidden-gate");
+            document.body.classList.remove("gate-locked");
+          }, 550);
+        } else {
+          cardBox.classList.remove("shake-anim");
+          void cardBox.offsetWidth;
+          cardBox.classList.add("shake-anim");
+          statusMsg.className = "small mt-3 text-danger";
+          statusMsg.textContent = "Incorrect symbol. Try again.";
+          statusMsg.classList.remove("d-none");
+          renderChallenge();
+        }
+      });
     }
 
     function getFormEntryObject() {
@@ -1222,11 +1618,12 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      initRobotGate();
       loadCatalog();
       updateBuilderPreview();
 
       if (typeof bootstrap !== "undefined") {
-        ["releasesModal", "aboutModal", "privacyModal", "contactModal", "detailsModal", "builderModal"].forEach(id => {
+        ["downloadModal", "releasesModal", "aboutModal", "privacyModal", "contactModal", "detailsModal", "builderModal"].forEach(id => {
           modals[id] = new bootstrap.Modal(document.getElementById(id));
         });
         toastInstance = new bootstrap.Toast(document.getElementById("appToast"));
@@ -1239,13 +1636,18 @@
         });
       }
 
-      // Subtle Cortex AI live scan percentage pulse
+      document.getElementById("dlCloseBtn").addEventListener("click", () => {
+        if (dlTimer) {
+          clearInterval(dlTimer);
+          dlTimer = null;
+        }
+      });
+
       setInterval(() => {
         const el = document.getElementById("cortexScanPct");
         if (el) el.textContent = Math.random() > 0.2 ? "100%" : "99.9%";
       }, 3200);
 
-      // Search & filters
       document.getElementById("searchInput").addEventListener("input", renderApps);
       document.getElementById("categoryFilter").addEventListener("change", renderApps);
       document.getElementById("formatFilter").addEventListener("change", renderApps);
@@ -1256,13 +1658,11 @@
         renderApps();
       });
 
-      // Live status button
       document.getElementById("liveStatusBtn").addEventListener("click", () => {
         loadCatalog();
         showToast("Real-time feed refreshed — All systems LIVE");
       });
 
-      // Popup triggers
       document.getElementById("navReleasesBtn").addEventListener("click", renderReleasesModal);
       document.getElementById("footReleasesBtn").addEventListener("click", renderReleasesModal);
       document.getElementById("navAboutBtn").addEventListener("click", () => openModal("aboutModal"));
@@ -1285,11 +1685,28 @@
         }
         const dlBtn = e.target.closest(".download-trigger");
         if (dlBtn) {
-          showToast("Starting secure download...");
+          const app = allApps.find(item => item.id === dlBtn.dataset.id);
+          if (app) startDownloadSequence(app.name, app.downloadUrl);
         }
       });
 
-      // Contact form -> forwards to real inbox silently while displaying neonforgelabs@gmail.com
+      document.getElementById("releasesModalBody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".modal-dir-dl");
+        if (!btn) return;
+        const app = allApps.find(item => item.id === btn.dataset.id);
+        if (app) {
+          if (modals["releasesModal"]) modals["releasesModal"].hide();
+          startDownloadSequence(app.name, app.downloadUrl);
+        }
+      });
+
+      document.getElementById("modalDownloadBtn").addEventListener("click", () => {
+        if (activeDetailsApp) {
+          if (modals["detailsModal"]) modals["detailsModal"].hide();
+          startDownloadSequence(activeDetailsApp.name, activeDetailsApp.downloadUrl);
+        }
+      });
+
       document.getElementById("contactForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const btn = document.getElementById("cSubmitBtn");
@@ -1327,7 +1744,6 @@
         }
       });
 
-      // Builder form
       ["bName", "bVersion", "bSize", "bCategory", "bFormat", "bUrl", "bDesc", "bNotes", "bChecksum"].forEach(id => {
         document.getElementById(id).addEventListener("input", updateBuilderPreview);
         document.getElementById(id).addEventListener("change", updateBuilderPreview);
@@ -1337,9 +1753,10 @@
         e.preventDefault();
         lastGeneratedEntry = getFormEntryObject();
         allApps.unshift(lastGeneratedEntry);
+        triggerNewItemCountdown(lastGeneratedEntry.id);
         renderApps();
         document.getElementById("jsonOutput").textContent = JSON.stringify(lastGeneratedEntry, null, 2);
-        showToast("Added to live view!");
+        showToast("Added with 22s release reveal countdown!");
       });
 
       document.getElementById("copyEntryBtn").addEventListener("click", () => {
