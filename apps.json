@@ -25,5 +25,46 @@
   "notes": "Any",
   "checksum": "None",
   "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/temp01/neonforge-template-pack.zip"
-}
+},
+  [
+  {
+    "id": "nf-1797424888057",
+    "name": "Cortex Calculator",
+    "version": "V1.0.0",
+    "category": "android",
+    "format": "apk",
+    "size": "48MB",
+    "date": "2026-12-16",
+    "description": "Cortex Calculator (Android)\nBy NeonForge-Lab\n\nCortex Calculator is a vibrant, animated, all-in-one calculator designed to replace multiple utility apps. Featuring 5 dynamic aurora themes, AMOLED & Light modes, and zero-login local history, it includes Standard, Scientific, Live Money & Crypto, Programmer (HEX/DEC/OCT/BIN), 10-Category Unit Converter, and Finance/Pro Tools (EMI, BMI, Discount, Tip Split, Age Diff)—all in one fast app.\n\n---\n\nApp Info\n- File Name: `Cortex Cal.apk`\n- Version: `v1.0.0`\n- Platform: Android 5.0+\n- Developer: NeonForge-Lab\n- Account / Login: Not required (100% local history)",
+    "notes": "How to Install 1. Tap Download to save Cortex Cal.apk to your Android phone. 2. Open the downloaded file from your Notifications or Downloads folder. 3. If prompted, tap Settings and turn on Allow from this source (Install unknown apps). 4. Tap Install, then Open to start using Cortex Calculator.",
+    "checksum": "None",
+    "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/cortex_cal/Cortex.Cal.apk"
+  },
+  {
+    "id": "nf-1797263436085",
+    "name": "Free Json Data",
+    "version": "None",
+    "category": "tools",
+    "format": "zip",
+    "size": "1.5MB",
+    "date": "2026-12-14",
+    "description": "data set of 500k json\navalible for zip file\nNo Virus",
+    "notes": "Added via NeonForge-Lab Release Builder.",
+    "checksum": "GitHub Release Asset",
+    "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/temp01/free-json-datasets-master.zip"
+  },
+  {
+    "id": "nf-1797266962966",
+    "name": "Neonforge-template-pack",
+    "version": "None",
+    "category": "tools",
+    "format": "zip",
+    "size": "5KB",
+    "date": "2026-12-14",
+    "description": "AetherUI - Modern Bootstrap 5 Landing Page Template\n===================================================\nFiles included:\n- index.html\n- css/style.css\n- js/main.js\n\nHow to use:\n1. Extract this ZIP archive.\n2. Open index.html in any browser to preview.\n3. Edit colors in css/style.css under :root.",
+    "notes": "Any",
+    "checksum": "None",
+    "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/temp01/neonforge-template-pack.zip"
+  }
+]
 ]
