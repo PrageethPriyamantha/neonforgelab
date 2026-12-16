@@ -13,19 +13,6 @@
     "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/cortex_cal/Cortex.Cal.apk"
   },
   {
-    "id": "nf-1797263436085",
-    "name": "Free Json Data",
-    "version": "None",
-    "category": "tools",
-    "format": "zip",
-    "size": "1.5MB",
-    "date": "2026-12-14",
-    "description": "data set of 500k json\nAvailable as a ZIP archive\nNo Virus",
-    "notes": "Added via NeonForge-Lab Release Builder.",
-    "checksum": "GitHub Release Asset",
-    "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/temp01/free-json-datasets-master.zip"
-  },
-  {
     "id": "nf-1797266962966",
     "name": "Neonforge-template-pack",
     "version": "None",
