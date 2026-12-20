@@ -37,5 +37,18 @@
   "notes": "How to Install 1. Tap Download to save NeonQR.apk to your Android phone. 2. Open the downloaded file from your Notifications or Downloads folder. 3. If prompted, tap Settings and enable Allow from this source (Install unknown apps). 4. Tap Install, then Open to start using NeonQR.",
   "checksum": "None",
   "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/cortex_cal/Neon.QR.apk"
-}
+},
+  {
+  "id": "nf-1797763821326",
+  "name": "neonforge-ultimate-templates",
+  "version": "",
+  "category": "template",
+  "format": "zip",
+  "size": "20KB",
+  "date": "2026-12-20",
+  "description": "NeonForge Ultimate Template Pack v1.0 — 5-in-1 Modern Web Bundle\n\nA curated collection of 5 standalone, mobile-responsive, dark-first website templates designed for speed, clean layout, and zero-setup deployment.\n\nIncluded Templates:\n- 01. Developer & Creator Portfolio — Glassmorphic design with project category filters, animated skill bars, CV button, and contact form.\n- 02. Mini Storefront (WhatsApp Order) — E-commerce product grid with category filters, interactive cart drawer, live totals, and one-tap WhatsApp checkout.\n- 03. Link-in-Bio Digital Card — Neon social hub for Instagram, TikTok & YouTube featuring 3 switchable color themes and share modal.\n- 04. SaaS & App Landing Page — Split hero, bento feature grid, monthly/yearly pricing toggle, and FAQ accordion.\n- 05. Admin Dashboard UI — Sidebar layout, KPI stat cards, interactive Chart.js graphs, searchable data table, and Dark/Light mode toggle.\n\nHow to Use:\n1. Extract the ZIP archive.\n2. Open index.html in the main folder to preview and launch all 5 templates.\n3. Edit any folder's index.html in VS Code or Notepad to customize text, colors, and links.\n4. Ready to host free on GitHub Pages, Cloudflare, or Netlify.\n\nFree for personal and commercial projects. Zero clutter. Zero virus.",
+  "notes": "Download Zip and Extrac and Open the Readme.txt",
+  "checksum": "None",
+  "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/template/neonforge-ultimate-templates.zip"
+  }
   ]
