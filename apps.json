@@ -50,5 +50,18 @@
   "notes": "Download Zip and Extrac and Open the Readme.txt",
   "checksum": "None",
   "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/template/neonforge-ultimate-templates.zip"
-  }
+  },
+  {
+  "id": "nf-1797823143753",
+  "name": "NeonColor",
+  "version": "1.0.0",
+  "category": "android",
+  "format": "apk",
+  "size": "47MB",
+  "date": "2026-12-21",
+  "description": "NeonColor is a premium, offline-first Color Picker, Gradient & Palette Studio built by NeonForge-Lab for software developers and UI/UX designers. Free to use with zero login, zero ads, and zero risky Android permissions.\n\n- Interactive Color Picker & Inspector: Smooth 2D HSV canvas with Hue & Alpha sliders, direct HEX input, color name identifier, 50-950 shade scale, and live Color Vision Simulator (Protanopia, Deuteranopia, Tritanopia, Mono).\n- 23+ Developer Code Exports: Instant copy & share in CSS, SCSS, Less, Tailwind, HTML, JavaScript, TypeScript, Flutter, SwiftUI, UIKit, Compose, Android XML, Java, C# MAUI, React Native, Unity, Unreal, Python, Go, Rust, SVG, JSON, YAML, and Markdown.\n- Free Pro Tools: Built-in Color Mixer & Step Interpolator plus a Smart Mood Palette Generator (Cyber, Dark UI, Pastel, Earth, Ocean, Vibrant).\n- Palette & WCAG 2.1 Contrast Lab: 6 harmony rules (Complementary, Analogous, Triadic, Split, Tetradic, Monochromatic) with real-time AA/AAA badges and one-tap Auto-Fix AA.\n- Gradient Studio: Multi-stop Linear, Radial, and Sweep gradients with angle control, curated dev presets, fullscreen preview, and 11-language code export.\n- Offline Local Vault: Save colors, palettes, and gradients locally with search, favorites, and JSON Backup/Restore.\n- Themes & Modes: 9 Neon Aurora themes across Vibrant Dark, AMOLED, and Glass Light, PLUS clean Basic Dark & Basic Light modes for minimal everyday use.\n- Customizable Animated Splash Screen: Configurable 3s/5s/7s/10s intro with cyber grid, boot logs, Skip toggle, and Replay preview in Settings.\n- Copyright & License: Free to use for personal and commercial design work. © 2027 NeonForge-Lab. All Rights Reserved. Copying, modifying, redistributing, reverse engineering, or reselling the app or its source code is strictly prohibited without written permission.",
+  "notes": "Android 5.0+ required. Tap the downloaded APK to install and allow \"Install from unknown sources\" if prompted. 100% offline — no account or login needed.",
+  "checksum": "03FFAC3E2C8F68F2C16A093590DDD4D3473996AC71C99CF96D1A34F6B0501453",
+  "downloadUrl": "https://github.com/PrageethPriyamantha/neonforgelab/releases/download/NeonColor/NeonColor.apk"
+}
   ]
